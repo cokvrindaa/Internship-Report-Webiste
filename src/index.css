@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Figma Portfolio Tokens */
+  --color-canvas-dark: #0f0f0f;
+  --color-surface-cta: #ffffff;
+  --color-surface-card-dark: #1a1a1a;
+  --color-surface-card-light: #f7f7f7;
+  --color-text-primary: #ffffff;
+  --color-text-nav: #e8e8e8;
+  --color-text-secondary: #cccccc;
+  --color-text-muted-dark: #999999;
+  --color-text-on-light: #0f0f0f;
+  --color-text-on-light-meta: #262626;
+  --color-text-on-light-muted: #666666;
+  --color-border-dark-subtle: rgba(255, 255, 255, 0.16);
+  --color-border-dark-strong: rgba(255, 255, 255, 0.32);
+  --color-border-light-subtle: #e5e5e5;
+}
+
+:root {
+  --bg-canvas: #0f0f0f;
+  --surface-cta-primary: #ffffff;
+  --surface-card-dark: #1a1a1a;
+  --surface-card-light: #f7f7f7;
+  --surface-media-placeholder: #1a1a1a;
+  --text-primary: #ffffff;
+  --text-nav: #e8e8e8;
+  --text-secondary: #cccccc;
+  --text-muted-on-dark: #999999;
+  --text-on-cta: #0f0f0f;
+  --text-on-light-primary: #0f0f0f;
+  --text-on-light-meta: #262626;
+  --text-on-light-muted: #666666;
+  --border-on-dark-subtle: rgba(255, 255, 255, 0.16);
+  --border-on-dark-strong: rgba(255, 255, 255, 0.32);
+  --border-on-light-subtle: #e5e5e5;
+  --radius-pill: 999px;
+  --radius-card: 24px;
+  --radius-tile: 16px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #0f0f0f;
+    overflow-x: clip;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+@keyframes shiny-sweep {
+  0% {
+    background-position: 100% center;
+  }
+  100% {
+    background-position: -100% center;
+  }
+}
+
+@keyframes flowing-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.shiny-text {
+  background-size: 200% auto;
+  animation: shiny-sweep 4.5s linear infinite;
+}
+
+.flowing-marquee-track {
+  animation: flowing-marquee 18s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .shiny-text,
+  .flowing-marquee-track {
+    animation: none;
+  }
+}
+
+/* Custom sleek monochrome scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d4d4;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0f0f0f;
+}
