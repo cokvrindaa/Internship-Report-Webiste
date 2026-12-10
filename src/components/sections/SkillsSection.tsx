@@ -41,7 +41,7 @@ export function SkillsSection() {
         <FadeContent delay={0.08} className="flex flex-col gap-5">
           <p className="text-[18px] leading-[27px] font-normal text-[#262626] sm:text-[20px] sm:leading-[28px]">
             Selama melakukan kegiatan PKL di Red System saya diberikan proyek
-            pengembangan webdan testing aplikasi. Di sini saya mempelajari framework 
+            pengembangan web dan testing aplikasi. Di sini saya mempelajari framework 
             terkini bedasarkan studikasus yang diberikan oleh pembina industri.
           </p>
 
