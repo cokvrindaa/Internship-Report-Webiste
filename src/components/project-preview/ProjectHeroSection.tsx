@@ -1,7 +1,6 @@
 /**
  * Section pembuka (Hero) pada halaman Project Preview.
- * Menyediakan ruang aman di bagian atas untuk tombol kembali mengambang ("Back to Works") dan hamburger menu,
- * menampilkan badge opsional ("Main Project"), tipografi besar proyek, serta 3 mockup tampilan perangkat.
+ * Menampilkan badge opsional ("Main Project"), tipografi besar proyek, serta 3 mockup tampilan perangkat.
  */
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
@@ -31,15 +30,12 @@ export function ProjectHeroSection({ project }: ProjectHeroSectionProps) {
     <section
       id="project-hero"
       ref={heroRef}
-      className="relative flex w-full flex-col overflow-hidden rounded-[20px] bg-[#0f0f0f] pt-5 text-white sm:rounded-[24px] sm:pt-8 lg:min-h-[min(calc(100svh-44px),880px)] lg:pt-8"
+      className="relative flex w-full flex-col overflow-hidden rounded-[20px] bg-[#0f0f0f] pt-14 text-white sm:rounded-[24px] sm:pt-16 lg:min-h-[min(calc(100svh-44px),880px)] lg:pt-10"
     >
       <div className="relative mx-auto flex w-full max-w-[1460px] flex-1 flex-col justify-between px-4 pb-6 sm:px-8 sm:pb-10 lg:px-[32px] lg:pb-[42px]">
         <h1 className="sr-only">
           {project.titleTop} {project.titleBottom} — Project Preview
         </h1>
-
-        {/* Ruang aman atas agar tombol mengambang "Back to Works" & hamburger menu tidak menutupi konten */}
-        <div aria-hidden="true" className="h-14 sm:h-16 lg:h-[68px]" />
 
         {/* Baris Atas: Badge Main Project Opsional + Tipografi Besar (Kiri) & Mockup Ponsel (Kanan) */}
         <div className="relative grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-[1fr_minmax(0,439px)] lg:gap-8">

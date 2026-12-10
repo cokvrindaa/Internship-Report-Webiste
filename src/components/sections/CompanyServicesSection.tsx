@@ -162,7 +162,7 @@ export function CompanyServicesSection() {
   return (
     <section
       id="service"
-      className="w-full overflow-hidden rounded-[20px] bg-[#0f0f0f] px-4 py-10 text-white sm:rounded-[24px] sm:px-10 sm:py-16 lg:px-[80px] lg:py-[80px]"
+      className="isolate w-full overflow-hidden rounded-[20px] bg-[#0f0f0f] px-4 py-10 text-white sm:rounded-[24px] sm:px-10 sm:py-16 lg:px-[80px] lg:py-[80px]"
     >
       <div className="mx-auto flex max-w-[1346px] flex-col gap-6 sm:gap-10 lg:gap-[56px]">
         {/* Header Section */}

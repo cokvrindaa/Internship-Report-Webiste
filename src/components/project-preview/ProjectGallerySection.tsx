@@ -402,7 +402,7 @@ export function ProjectGallerySection({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={() => setActiveItemIndex(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md sm:p-6"
         >
           <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.97 }}

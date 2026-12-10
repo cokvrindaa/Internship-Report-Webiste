@@ -117,7 +117,7 @@ export function Navbar({
   return (
     <>
       {/* Tombol Pemicu Hamburger Mengambang di Pojok Kanan Atas */}
-      <div className="fixed top-5 right-5 z-50 sm:top-7 sm:right-7 lg:top-8 lg:right-9">
+      <div className="fixed top-5 right-5 z-[70] sm:top-7 sm:right-7 lg:top-8 lg:right-9">
         <Magnet strength={0.2}>
           <button
             type="button"
@@ -172,7 +172,7 @@ export function Navbar({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               onClick={() => setMenuOpen(false)}
-              className="fixed inset-0 z-40 bg-black/45 backdrop-blur-[3px]"
+              className="fixed inset-0 z-[60] bg-black/45 backdrop-blur-[3px]"
             />
 
             {/* Panel Drawer Kanan */}
@@ -186,7 +186,7 @@ export function Navbar({
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: '108%', opacity: 0.7 }}
               transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed top-3 right-3 bottom-3 z-40 flex w-[calc(100vw-24px)] max-w-[380px] flex-col justify-between overflow-y-auto rounded-[24px] border border-white/14 bg-[#0f0f0f]/96 p-6 pt-20 text-white shadow-[0_28px_80px_rgba(0,0,0,0.55)] backdrop-blur-2xl sm:top-5 sm:right-5 sm:bottom-5 sm:p-8 sm:pt-24"
+              className="fixed top-3 right-3 bottom-3 z-[65] flex w-[calc(100vw-24px)] max-w-[380px] flex-col justify-between overflow-y-auto rounded-[24px] border border-white/14 bg-[#0f0f0f]/96 p-6 pt-20 text-white shadow-[0_28px_80px_rgba(0,0,0,0.55)] backdrop-blur-2xl sm:top-5 sm:right-5 sm:bottom-5 sm:p-8 sm:pt-24"
             >
               {/* Daftar Tautan Navigasi Utama */}
               <div className="flex flex-col">

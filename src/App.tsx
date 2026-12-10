@@ -42,11 +42,16 @@ export default function App() {
   // State path preview aktif (null = beranda), fase transisi tirai hitam, serta ref target scroll
   const [previewPath, setPreviewPath] = useState<string | null>(resolvePreviewPathFromLocation);
   const [transitionPhase, setTransitionPhase] = useState<TransitionPhase>('idle');
+  const previewPathRef = useRef<string | null>(previewPath);
+  const lastHomeScrollYRef = useRef<number | null>(null);
   const pendingSectionRef = useRef<string | null>(null);
   const instantHomeScrollRef = useRef(false);
   const timersRef = useRef<number[]>([]);
   const isTransitioningRef = useRef(false);
   const activePreview = previewPath ? PROJECT_PREVIEWS_BY_PATH[previewPath] ?? null : null;
+
+  // Jaga ref path selalu mutakhir agar listener popstate membaca nilai terbaru tanpa re-subscribe
+  previewPathRef.current = previewPath;
 
   // Batalkan seluruh timer animasi transisi yang masih berjalan
   const clearTransitionTimers = useCallback(() => {
@@ -116,22 +121,48 @@ export default function App() {
       : HOME_TITLE;
   }, [activePreview]);
 
-  // Dengarkan tombol Back/Forward browser agar state rute & transisi tetap sinkron
+  // Matikan scrollRestoration otomatis browser agar posisi halaman tidak melompat sebelum tirai menutup
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('scrollRestoration' in window.history)) return;
+    window.history.scrollRestoration = 'manual';
+  }, []);
+
+  // Dengarkan tombol Back/Forward browser dan putar animasi tirai hitam saat berpindah rute
   useEffect(() => {
     const handlePopState = () => {
-      clearTransitionTimers();
-      isTransitioningRef.current = false;
-      setTransitionPhase('idle');
-      window.__lenis?.start();
-
       const nextPreviewPath = resolvePreviewPathFromLocation();
-      pendingSectionRef.current = nextPreviewPath === null ? window.location.hash || null : null;
-      setPreviewPath(nextPreviewPath);
+      if (nextPreviewPath === previewPathRef.current) {
+        return;
+      }
+
+      // Bila ada transisi aktif yang belum tuntas saat user menekan Back/Forward berulang kali, sinkronkan segera
+      if (isTransitioningRef.current) {
+        clearTransitionTimers();
+        isTransitioningRef.current = false;
+        if (nextPreviewPath === null) {
+          instantHomeScrollRef.current = true;
+          pendingSectionRef.current =
+            window.location.hash || (lastHomeScrollYRef.current !== null ? '__RESTORE_Y__' : '#works');
+        }
+        setPreviewPath(nextPreviewPath);
+        setTransitionPhase('idle');
+        window.__lenis?.start();
+        return;
+      }
+
+      runPageTransition(() => {
+        if (nextPreviewPath === null) {
+          instantHomeScrollRef.current = true;
+          pendingSectionRef.current =
+            window.location.hash || (lastHomeScrollYRef.current !== null ? '__RESTORE_Y__' : '#works');
+        }
+        setPreviewPath(nextPreviewPath);
+      });
     };
 
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, [clearTransitionTimers]);
+  }, [clearTransitionTimers, runPageTransition]);
 
   // Atur posisi scroll ketika berpindah halaman dan hitung ulang ukuran dokumen untuk Lenis
   useEffect(() => {
@@ -157,6 +188,17 @@ export default function App() {
       raf2 = window.requestAnimationFrame(() => {
         timerId = window.setTimeout(() => {
           window.__lenis?.resize();
+          if (targetHref === '__RESTORE_Y__') {
+            const savedY = lastHomeScrollYRef.current ?? 0;
+            if (shouldSnapInstant) {
+              window.__lenis?.scrollTo(savedY, { immediate: true, force: true });
+              window.scrollTo(0, savedY);
+            } else {
+              window.__lenis?.scrollTo(savedY, { duration: 0.8 });
+              if (!window.__lenis) window.scrollTo({ top: savedY, behavior: 'smooth' });
+            }
+            return;
+          }
           if (targetHref === '#home') {
             if (shouldSnapInstant) {
               window.__lenis?.scrollTo(0, { immediate: true, force: true });
@@ -199,6 +241,9 @@ export default function App() {
     (path: string) => {
       const normalized = (path || DEFAULT_PREVIEW_PATH).replace(/\/+$/, '');
       const targetPath = PROJECT_PREVIEWS_BY_PATH[normalized] ? normalized : DEFAULT_PREVIEW_PATH;
+      if (previewPathRef.current === null) {
+        lastHomeScrollYRef.current = window.scrollY;
+      }
       runPageTransition(() => {
         if (window.location.pathname !== targetPath) {
           window.history.pushState({}, '', targetPath);
