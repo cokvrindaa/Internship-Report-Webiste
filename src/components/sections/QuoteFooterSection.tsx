@@ -1,34 +1,15 @@
 /**
  * Section penutup & footer utama ("Quote & Footer") (#quote dan #contact) di halaman beranda.
- * Terdiri dari 3 bagian: kartu kutipan interaktif (SpotlightCard + BlurText), blok ajakan kontak
- * dengan tombol salin email otomatis ke clipboard, serta wordmark raksasa "CokVrindaChandraDasa".
+ * Terdiri dari 3 bagian: kartu kutipan interaktif (SpotlightCard + BlurText), blok teks penutup
+ * ("Terimakasih | Apakah ada pertanyaan?"), serta wordmark raksasa "CokordaVrindavanChandraDasa".
  */
-import { useState } from "react";
-import { Check, Copy } from "lucide-react";
 import iconQuote from "../../assets/icon-quote.svg";
 import { NAV_LINKS } from "../../data/portfolio";
 import { BlurText } from "../reactbits/BlurText";
 import { FadeContent } from "../reactbits/FadeContent";
-import { Magnet } from "../reactbits/Magnet";
 import { SpotlightCard } from "../reactbits/SpotlightCard";
 
-// Alamat email kontak utama yang disalin ke clipboard saat tombol diklik
-const CONTACT_EMAIL = "hello@cokvrinda.com";
-
 export function QuoteFooterSection() {
-  const [copied, setCopied] = useState(false);
-
-  // Salin alamat email ke clipboard, atau buka aplikasi email default jika clipboard diblokir browser
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(CONTACT_EMAIL);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
-    } catch {
-      window.location.href = `mailto:${CONTACT_EMAIL}`;
-    }
-  };
-
   return (
     <footer
       id="quote"
@@ -65,7 +46,7 @@ export function QuoteFooterSection() {
         </FadeContent>
       </div>
 
-      {/* Bagian 2: Blok Ajakan Kontak & Tombol Salin Email */}
+      {/* Bagian 2: Blok Teks Penutup */}
       <div
         id="contact"
         className="flex w-full flex-col items-center justify-center gap-6 px-5 py-4 text-center sm:px-10 lg:px-[80px]"
@@ -76,12 +57,7 @@ export function QuoteFooterSection() {
             className="text-[32px] leading-[1.18] font-semibold tracking-[-0.02em] text-white sm:text-[44px] lg:text-[80px] lg:leading-[66px]"
           >
             Terimakasih | Apakah ada pertanyaan?
-
           </h2>
-
-
-
-        
         </FadeContent>
       </div>
 
