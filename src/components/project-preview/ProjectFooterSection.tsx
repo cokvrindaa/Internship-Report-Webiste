@@ -3,7 +3,9 @@
  * Menampilkan wordmark lebar penuh "CokVrindaChandraDasa", keterangan hak cipta,
  * serta daftar tautan navigasi yang mengembalikan pengguna ke section terkait di beranda.
  */
+import { motion } from 'motion/react';
 import { NAV_LINKS } from '../../data/portfolio';
+import { FadeContent } from '../reactbits/FadeContent';
 
 interface ProjectFooterSectionProps {
   onNavigateSection: (href: string) => void;
@@ -17,16 +19,20 @@ export function ProjectFooterSection({ onNavigateSection }: ProjectFooterSection
         className="flex w-full items-center justify-center overflow-hidden px-3 sm:px-5"
         style={{ containerType: 'inline-size' }}
       >
-        <p
+        <motion.p
           data-cursor="text"
+          initial={{ opacity: 0, y: '55%' }}
+          whileInView={{ opacity: 1, y: '0%' }}
+          viewport={{ once: false, amount: 'some' }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="w-full text-center text-[clamp(1.25rem,8.0cqi,10.5rem)] leading-[1.03] font-medium tracking-[-0.03em] whitespace-nowrap text-white select-none"
         >
           CokVrindaChandraDasa
-        </p>
+        </motion.p>
       </div>
 
       {/* Baris Bawah: Hak Cipta & Tautan Kembali ke Section Beranda */}
-      <div className="w-full px-5 sm:px-10 lg:px-[80px]">
+      <FadeContent delay={0.1} yOffset={16} viewportMargin="0px" className="w-full px-5 sm:px-10 lg:px-[80px]">
         <div className="mx-auto flex w-full max-w-[1346px] flex-col-reverse items-center justify-between gap-5 md:flex-row">
           <p className="text-center text-[13px] leading-[20px] text-[#999999] sm:text-[14px] md:text-left">
             Copyright © 2026 Cok Vrinda All Rights Reserved.
@@ -51,7 +57,7 @@ export function ProjectFooterSection({ onNavigateSection }: ProjectFooterSection
             ))}
           </nav>
         </div>
-      </div>
+      </FadeContent>
     </footer>
   );
 }

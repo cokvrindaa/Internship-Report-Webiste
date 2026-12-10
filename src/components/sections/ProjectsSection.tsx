@@ -1,20 +1,16 @@
 /**
  * Section daftar proyek "Projects." (#works) pada halaman beranda.
- * Menyediakan filter kategori interaktif (All / Web / UI / QA), grid kartu 3 kolom dengan efek
- * kemiringan 3D (TiltedCard), navigasi ke halaman preview penuh untuk proyek dengan previewPath
- * (seperti Lummora Villa), serta modal ringkasan detail untuk proyek lainnya.
+ * Menampilkan grid kartu 3 kolom dengan efek kemiringan 3D (TiltedCard),
+ * navigasi menuju halaman preview penuh untuk proyek dengan previewPath
+ * (Lummora Villa, Sepatu Store, Koskosan), serta modal ringkasan detail untuk proyek lainnya.
  */
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, X } from 'lucide-react';
 import iconPlus from '../../assets/icon-plus.svg';
-import {
-  PROJECT_FILTERS,
-  PROJECTS_LIST,
-  type ProjectFilter,
-  type ProjectItem,
-} from '../../data/portfolio';
+import { PROJECTS_LIST, type ProjectItem } from '../../data/portfolio';
 import { FadeContent } from '../reactbits/FadeContent';
+import { SplitText } from '../reactbits/SplitText';
 import { TiltedCard } from '../reactbits/TiltedCard';
 
 interface ProjectsSectionProps {
@@ -22,15 +18,8 @@ interface ProjectsSectionProps {
 }
 
 export function ProjectsSection({ onOpenProjectPreview }: ProjectsSectionProps) {
-  // Filter kategori aktif dan data proyek yang sedang dibuka di modal detail
-  const [activeFilter, setActiveFilter] = useState<ProjectFilter>('All');
+  // Data proyek yang sedang dibuka di modal detail
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-
-  // Saring daftar proyek sesuai tab filter yang dipilih
-  const visibleProjects =
-    activeFilter === 'All'
-      ? PROJECTS_LIST
-      : PROJECTS_LIST.filter((project) => project.filter === activeFilter);
 
   // Jeda scroll Lenis selama modal detail proyek terbuka dan tutup saat tombol Escape ditekan
   useEffect(() => {
@@ -52,94 +41,48 @@ export function ProjectsSection({ onOpenProjectPreview }: ProjectsSectionProps) 
       className="w-full px-4 pt-12 pb-14 sm:px-10 sm:pt-24 sm:pb-28 lg:px-[80px] lg:pt-[148px] lg:pb-[184px]"
     >
       <div className="mx-auto flex max-w-[1346px] flex-col gap-6 sm:gap-8">
-        {/* Header Editorial & Kontrol Filter */}
-        <FadeContent className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
+        {/* Header Editorial */}
+        <FadeContent className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <h2
             data-cursor="text"
             className="text-[44px] leading-[1.08] font-semibold tracking-[-0.03em] text-[#0f0f0f] sm:text-[56px] lg:text-[68px] lg:leading-[74px]"
           >
-            Projects.
+            <SplitText text="Projects." stagger={0.045} yOffset={38} />
           </h2>
 
-          <div className="flex flex-wrap items-center gap-5 sm:gap-10 lg:gap-[72px]">
-            {/* Tab Kategori Proyek */}
-            <div
-              role="tablist"
-              aria-label="Filter projects by category"
-              className="flex items-center text-[13px] leading-[20px] font-medium"
-            >
-              {PROJECT_FILTERS.map((filter, idx) => {
-                const isActive = activeFilter === filter;
-                return (
-                  <span key={filter} className="inline-flex items-center">
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => setActiveFilter(filter)}
-                      className={`px-1 py-0.5 transition-colors ${
-                        isActive
-                          ? 'text-[#0f0f0f] underline decoration-[#0f0f0f]/40 underline-offset-4'
-                          : 'text-[#888888] hover:text-[#0f0f0f]'
-                      }`}
-                    >
-                      {filter}
-                    </button>
-                    {idx < PROJECT_FILTERS.length - 1 ? (
-                      <span aria-hidden="true" className="mx-2 text-[#888888]">
-                        /
-                      </span>
-                    ) : null}
-                  </span>
-                );
-              })}
-            </div>
-
-            {/* Tag Reset Semua Proyek Terpilih */}
-            <button
-              type="button"
-              onClick={() => setActiveFilter('All')}
-              className="group inline-flex items-center gap-2.5 text-[13px] leading-[20px] font-medium text-[#0f0f0f]"
-            >
-              <span>Selected Works · 2026</span>
-              <img
-                src={iconPlus}
-                alt=""
-                aria-hidden="true"
-                width={12}
-                height={12}
-                className="size-[12px] transition-transform duration-300 group-hover:rotate-90"
-              />
-            </button>
+          {/* Penanda Daftar Karya Terpilih */}
+          <div className="inline-flex items-center gap-2.5 text-[13px] leading-[20px] font-medium text-[#0f0f0f]">
+            <span>Selected Works · 2026</span>
+            <img
+              src={iconPlus}
+              alt=""
+              aria-hidden="true"
+              width={12}
+              height={12}
+              className="size-[12px]"
+            />
           </div>
         </FadeContent>
 
         {/* Grid Galeri Proyek 3 Kolom Asimetris */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 lg:grid-cols-3"
-        >
-          <AnimatePresence mode="popLayout">
-            {visibleProjects.map((project, index) => {
-              const heightClass =
-                activeFilter === 'All' && project.tallOnDesktop
-                  ? 'h-[360px] sm:h-[480px] lg:h-[613px]'
-                  : 'h-[360px] sm:h-[480px] lg:h-[540px]';
+        <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {PROJECTS_LIST.map((project, index) => {
+            const heightClass = project.tallOnDesktop
+              ? 'h-[360px] sm:h-[480px] lg:h-[613px]'
+              : 'h-[360px] sm:h-[480px] lg:h-[540px]';
 
-              return (
-                <motion.div
-                  key={project.id}
-                  layout
-                  initial={{ opacity: 0, y: 28, scale: 0.98 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: false, amount: 0.12 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{
-                    duration: 0.55,
-                    delay: index * 0.07,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                >
+            return (
+              <motion.div
+                key={project.id}
+                initial={{ opacity: 0, y: 36, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: false, amount: 'some' }}
+                transition={{
+                  duration: 0.65,
+                  delay: index * 0.09,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
                   <TiltedCard maxTilt={4.5} scaleOnHover={1.012}>
                     <button
                       type="button"
@@ -204,11 +147,10 @@ export function ProjectsSection({ onOpenProjectPreview }: ProjectsSectionProps) 
                       </div>
                     </button>
                   </TiltedCard>
-                </motion.div>
-              );
-            })}
-          </AnimatePresence>
-        </motion.div>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
 
       {/* Modal Detail Proyek Monokrom */}

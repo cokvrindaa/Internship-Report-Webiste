@@ -4,7 +4,7 @@
  * muncul tepat dari sisi terdekat (atas atau bawah) tempat kursor masuk/keluar.
  */
 import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react';
-import { animate, useReducedMotion } from 'motion/react';
+import { animate, motion, useReducedMotion } from 'motion/react';
 
 // Struktur satu item baris menu FlowingMenu
 export interface FlowingMenuItemData {
@@ -177,13 +177,20 @@ function FlowingMenuRow({
     ));
 
   return (
-    <div
-      ref={rowRef}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      onClick={handleClick}
-      className="relative overflow-hidden border-t border-white/14 last:border-b"
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: false, amount: 'some' }}
+      transition={{ duration: 0.58, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+      className="border-t border-white/14 last:border-b"
     >
+      <div
+        ref={rowRef}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        onClick={handleClick}
+        className="relative overflow-hidden"
+      >
       {/* Tampilan Baris Normal Sebelum Hover */}
       <button
         type="button"
@@ -225,7 +232,8 @@ function FlowingMenuRow({
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </motion.div>
   );
 }
 

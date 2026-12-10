@@ -3,6 +3,7 @@
  * Terdiri dari 3 bagian: kartu kutipan interaktif (SpotlightCard + BlurText), blok teks penutup
  * ("Terimakasih | Apakah ada pertanyaan?"), serta wordmark raksasa "CokordaVrindavanChandraDasa".
  */
+import { motion } from "motion/react";
 import iconQuote from "../../assets/icon-quote.svg";
 import { NAV_LINKS } from "../../data/portfolio";
 import { BlurText } from "../reactbits/BlurText";
@@ -56,7 +57,12 @@ export function QuoteFooterSection() {
             data-cursor="text"
             className="text-[32px] leading-[1.18] font-semibold tracking-[-0.02em] text-white sm:text-[44px] lg:text-[80px] lg:leading-[66px]"
           >
-            Terimakasih | Apakah ada pertanyaan?
+            <BlurText
+              text="Terimakasih | Apakah ada pertanyaan?"
+              stagger={0.05}
+              duration={0.6}
+              yOffset={22}
+            />
           </h2>
         </FadeContent>
       </div>
@@ -67,15 +73,19 @@ export function QuoteFooterSection() {
           className="flex w-full items-center justify-center overflow-hidden px-3 sm:px-5"
           style={{ containerType: "inline-size" }}
         >
-          <p
+          <motion.p
             data-cursor="text"
+            initial={{ opacity: 0, y: "55%" }}
+            whileInView={{ opacity: 1, y: "0%" }}
+            viewport={{ once: false, amount: "some" }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="w-full text-center text-[clamp(1.25rem,8.0cqi,10.5rem)] leading-[1.03] font-medium tracking-[-0.03em] whitespace-nowrap text-white select-none"
           >
             CokordaVrindavanChandraDasa
-          </p>
+          </motion.p>
         </div>
 
-        <div className="w-full px-5 sm:px-10 lg:px-[80px]">
+        <FadeContent delay={0.1} yOffset={16} viewportMargin="0px" className="w-full px-5 sm:px-10 lg:px-[80px]">
           <div className="mx-auto flex w-full max-w-[1346px] flex-col-reverse items-center justify-between gap-5 md:flex-row">
             <p className="text-center text-[13px] leading-[20px] text-[#999999] sm:text-[14px] md:text-left">
               Copyright © 2026 Cok Vrinda All Rights Reserved.
@@ -96,7 +106,7 @@ export function QuoteFooterSection() {
               ))}
             </nav>
           </div>
-        </div>
+        </FadeContent>
       </div>
     </footer>
   );

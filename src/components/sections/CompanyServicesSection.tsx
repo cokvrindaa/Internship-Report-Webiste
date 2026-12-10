@@ -15,6 +15,7 @@ import { SERVICE_SLIDES } from '../../data/portfolio';
 import { FadeContent } from '../reactbits/FadeContent';
 import { Magnet } from '../reactbits/Magnet';
 import { ShinyText } from '../reactbits/ShinyText';
+import { SplitText } from '../reactbits/SplitText';
 import { SpotlightCard } from '../reactbits/SpotlightCard';
 
 // Mode transisi menentukan arah morph antar-kartu kiri dan kanan
@@ -165,19 +166,25 @@ export function CompanyServicesSection() {
     >
       <div className="mx-auto flex max-w-[1346px] flex-col gap-6 sm:gap-10 lg:gap-[56px]">
         {/* Header Section */}
-        <FadeContent>
+        <div>
           <h2
             data-cursor="text"
             className="w-fit text-[32px] leading-[1.15] font-medium tracking-[-0.02em] text-white sm:text-[44px] lg:text-[56px] lg:leading-[66px]"
           >
-            Red System
+            <SplitText text="Red System" splitBy="words" stagger={0.055} yOffset={34} />
             <br />
-            Products &amp; Services.
+            <SplitText
+              text="Products & Services."
+              splitBy="words"
+              delay={0.1}
+              stagger={0.055}
+              yOffset={34}
+            />
           </h2>
-        </FadeContent>
+        </div>
 
         {/* Etalase 2 Kolom dengan Animasi Shared-Element Morph */}
-        <FadeContent className="relative">
+        <FadeContent delay={0.08} yOffset={34} scale={0.97} className="relative">
           <LayoutGroup id="redsystem-services-showcase">
             <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,940fr)_minmax(0,358fr)]">
               {/* Kolom 1: Kartu Showcase Utama yang Diperbesar + Deskripsi Bahasa Indonesia */}

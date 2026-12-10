@@ -1,13 +1,11 @@
 /**
- * Section pembuka (Hero) pada halaman Project Preview Lummora Villa.
- * Menampilkan tombol navigasi kembali ("← Back to Works"), tipografi besar "Lummora" dan "Villa",
- * serta 3 mockup tampilan website Lummora (genggaman ponsel dengan efek parallax, landing page, dan panel admin).
+ * Section pembuka (Hero) pada halaman Project Preview.
+ * Menyediakan ruang aman di bagian atas untuk tombol kembali mengambang ("Back to Works") dan hamburger menu,
+ * menampilkan badge opsional ("Main Project"), tipografi besar proyek, serta 3 mockup tampilan perangkat.
  */
 import { useRef } from 'react';
-import { ArrowLeft } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import type { ProjectPreviewData } from '../../data/projectPreview';
-import { Magnet } from '../reactbits/Magnet';
 import { SplitText } from '../reactbits/SplitText';
 
 // Kelas standar untuk gambar hero penuh agar mockup tampil proporsional jika tidak ada crop khusus
@@ -16,10 +14,9 @@ const DEFAULT_HERO_IMG_CLASS =
 
 interface ProjectHeroSectionProps {
   project: ProjectPreviewData;
-  onBackToPortfolio: () => void;
 }
 
-export function ProjectHeroSection({ project, onBackToPortfolio }: ProjectHeroSectionProps) {
+export function ProjectHeroSection({ project }: ProjectHeroSectionProps) {
   const heroRef = useRef<HTMLElement>(null);
   // Hitung progres scroll hero untuk efek parallax halus pada mockup ponsel kanan atas
   const { scrollYProgress } = useScroll({
@@ -28,6 +25,7 @@ export function ProjectHeroSection({ project, onBackToPortfolio }: ProjectHeroSe
   });
 
   const mediaY = useTransform(scrollYProgress, [0, 1], [0, 28]);
+  const titleTopY = useTransform(scrollYProgress, [0, 1], [0, -18]);
 
   return (
     <section
@@ -40,40 +38,37 @@ export function ProjectHeroSection({ project, onBackToPortfolio }: ProjectHeroSe
           {project.titleTop} {project.titleBottom} — Project Preview
         </h1>
 
-        {/* Baris Atas Navigasi Kembali & Badge Main Project (Opsional) */}
-        <div className="mb-4 flex flex-wrap items-center justify-start gap-2.5 pr-14 sm:mb-5 sm:pr-0 lg:mb-3">
-          <Magnet strength={0.18}>
-            <button
-              type="button"
-              onClick={onBackToPortfolio}
-              className="inline-flex items-center gap-2 rounded-full border border-white/16 bg-white/5 px-4 py-2 text-[12px] font-medium text-[#e8e8e8] transition-colors duration-200 hover:border-white/45 hover:bg-white/10 hover:text-white"
-            >
-              <ArrowLeft className="size-3.5" />
-              <span>Back to Works</span>
-            </button>
-          </Magnet>
+        {/* Ruang aman atas agar tombol mengambang "Back to Works" & hamburger menu tidak menutupi konten */}
+        <div aria-hidden="true" className="h-14 sm:h-16 lg:h-[68px]" />
 
-          {project.badge ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-[12px] leading-none font-semibold tracking-[0.01em] text-[#0f0f0f]">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-[#0f0f0f]" />
-              {project.badge}
-            </span>
-          ) : null}
-        </div>
-
-        {/* Baris Atas: Tipografi Lummora (Kiri) + Mockup Ponsel di Tangan (Kanan) */}
+        {/* Baris Atas: Badge Main Project Opsional + Tipografi Besar (Kiri) & Mockup Ponsel (Kanan) */}
         <div className="relative grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-[1fr_minmax(0,439px)] lg:gap-8">
-          <div
-            aria-hidden="true"
-            data-cursor="text"
-            className="w-fit whitespace-nowrap text-[clamp(3.15rem,9.8vw,9.75rem)] leading-[1.01] font-medium tracking-[-0.025em] text-white select-none"
-          >
-            <SplitText
-              text={project.titleTop}
-              className="whitespace-nowrap"
-              delay={0.08}
-              stagger={0.04}
-            />
+          <div className="flex flex-col items-start">
+            {project.badge ? (
+              <motion.span
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+                className="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[12px] leading-none font-semibold tracking-[0.01em] text-[#0f0f0f] sm:mb-3"
+              >
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-[#0f0f0f]" />
+                {project.badge}
+              </motion.span>
+            ) : null}
+
+            <motion.div
+              aria-hidden="true"
+              data-cursor="text"
+              style={{ y: titleTopY }}
+              className="w-fit whitespace-nowrap text-[clamp(3.15rem,9.8vw,9.75rem)] leading-[1.01] font-medium tracking-[-0.025em] text-white select-none"
+            >
+              <SplitText
+                text={project.titleTop}
+                className="whitespace-nowrap"
+                delay={0.08}
+                stagger={0.04}
+              />
+            </motion.div>
           </div>
 
           <motion.div

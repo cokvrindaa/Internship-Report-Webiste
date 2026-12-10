@@ -25,7 +25,7 @@ export function IntroSection() {
       >
         <p
           data-cursor="text"
-          className="mx-auto max-w-[1200px] text-center text-[24px] leading-[1.35] font-semibold tracking-[-0.015em] text-[#0f0f0f] sm:text-[34px] sm:leading-[1.32] lg:text-[44px] lg:leading-[58px]"
+          className="mx-auto max-w-[1200px] text-center text-[28px] leading-[1.32] font-semibold tracking-[-0.015em] text-[#0f0f0f] sm:text-[34px] sm:leading-[1.32] lg:text-[44px] lg:leading-[58px]"
         >
           {INTRO_STATEMENT}
         </p>
@@ -43,7 +43,7 @@ export function IntroSection() {
       <div className="sticky top-0 flex h-[100svh] w-full items-center justify-center px-5 pt-0 sm:px-10 sm:pt-10 lg:px-[120px] lg:pt-14">
         <p
           data-cursor="text"
-          className="mx-auto max-w-[1200px] text-center text-[24px] leading-[1.35] font-semibold tracking-[-0.015em] text-[#0f0f0f] sm:text-[34px] sm:leading-[1.32] lg:text-[44px] lg:leading-[58px]"
+          className="mx-auto max-w-[1200px] text-center text-[28px] leading-[1.32] font-semibold tracking-[-0.015em] text-[#0f0f0f] sm:text-[34px] sm:leading-[1.32] lg:text-[44px] lg:leading-[58px]"
         >
           <ScrollRevealText
             text={INTRO_STATEMENT}

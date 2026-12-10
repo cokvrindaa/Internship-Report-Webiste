@@ -11,6 +11,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import iconArrowRight from '../../assets/icon-arrow-right.svg';
 import type { MvcStepItem } from '../../data/projectPreview';
 import { FadeContent } from '../reactbits/FadeContent';
+import { SplitText } from '../reactbits/SplitText';
 import { SpotlightCard } from '../reactbits/SpotlightCard';
 
 interface ProjectHowItWorksSectionProps {
@@ -268,7 +269,7 @@ export function ProjectHowItWorksSection({
               data-cursor="text"
               className="w-fit text-[38px] leading-[1.12] font-semibold tracking-[-0.02em] text-white sm:text-[48px] lg:text-[56px] lg:leading-[64px]"
             >
-              {heading}
+              <SplitText text={heading} splitBy="words" stagger={0.055} yOffset={34} />
             </h2>
 
             <p className="max-w-[820px] text-[15px] leading-[24px] font-normal text-[#999999] lg:text-[16px]">
@@ -316,7 +317,15 @@ export function ProjectHowItWorksSection({
 
               return (
                 <Fragment key={step.stepNumber}>
-                  <div
+                  <motion.div
+                    initial={{ opacity: 0, y: 30, scale: 0.97 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: false, amount: 'some' }}
+                    transition={{
+                      duration: 0.6,
+                      delay: Math.min(index, 2) * 0.09,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                     className={`w-[86%] shrink-0 md:w-[calc((100%-44px)/2)] ${snapClass}`}
                   >
                     <button
@@ -371,7 +380,7 @@ export function ProjectHowItWorksSection({
                         </div>
                       </SpotlightCard>
                     </button>
-                  </div>
+                  </motion.div>
 
                   {/* Konektor Panah Melingkar Antar Langkah MVC */}
                   {index < steps.length - 1 ? (

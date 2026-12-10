@@ -17,7 +17,7 @@ export function ProjectLiveLinkSection({ liveUrl }: ProjectLiveLinkSectionProps)
       aria-label="Live Project Link"
       className="flex w-full items-center justify-center px-4 py-12 sm:px-10 sm:py-20 lg:px-[120px] lg:py-[124px]"
     >
-      <FadeContent className="flex w-full justify-center">
+      <FadeContent blur yOffset={34} duration={0.75} className="flex w-full justify-center">
         <Magnet strength={0.15}>
           <a
             href={liveUrl}

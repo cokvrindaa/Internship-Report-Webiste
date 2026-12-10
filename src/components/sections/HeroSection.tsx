@@ -23,6 +23,8 @@ export function HeroSection() {
 
   const portraitY = useTransform(scrollYProgress, [0, 1], [0, 42]);
   const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 1.035]);
+  const titleTopY = useTransform(scrollYProgress, [0, 1], [0, -24]);
+  const titleBottomY = useTransform(scrollYProgress, [0, 1], [0, 26]);
 
   return (
     <section
@@ -38,12 +40,13 @@ export function HeroSection() {
         </h1>
 
         {/* Lapisan Belakang Tipografi Besar: CokVrinda */}
-        <div
+        <motion.div
           aria-hidden="true"
+          style={{ y: titleTopY }}
           className="pointer-events-none relative z-10 self-start whitespace-nowrap text-[clamp(2.85rem,13.5vw,9.75rem)] leading-[1.01] font-medium tracking-[-0.025em] text-white select-none lg:absolute lg:top-[10%] lg:left-[44px] lg:text-[clamp(3.15rem,10.5vw,9.75rem)] xl:top-[12%] xl:left-[56px]"
         >
           <SplitText text="CokVrinda" className="whitespace-nowrap" delay={0.08} stagger={0.04} />
-        </div>
+        </motion.div>
 
         {/* Lapisan Tengah: Foto Potret (Hover/Ketuk untuk menampilkan foto asli berwarna) */}
         <motion.div
@@ -104,14 +107,15 @@ export function HeroSection() {
         </motion.div>
 
         {/* Lapisan Depan Tipografi Besar: Chandra */}
-        <div
+        <motion.div
           aria-hidden="true"
+          style={{ y: titleBottomY }}
           className={`pointer-events-none relative z-30 -mt-9 self-end whitespace-nowrap text-[clamp(2.85rem,13.5vw,9.75rem)] leading-[1.01] font-medium tracking-[-0.025em] text-white transition-[filter] duration-500 select-none sm:-mt-16 lg:absolute lg:right-[44px] lg:bottom-[9%] lg:mt-0 lg:text-[clamp(3.15rem,10.5vw,9.75rem)] xl:right-[56px] xl:bottom-[10%] ${
             isPortraitRevealed ? 'drop-shadow-[0_6px_24px_rgba(0,0,0,0.65)]' : ''
           }`}
         >
           <SplitText text="Chandra" className="whitespace-nowrap" delay={0.28} stagger={0.045} />
-        </div>
+        </motion.div>
       </div>
     </section>
   );

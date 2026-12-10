@@ -538,7 +538,7 @@ export function ProjectGallerySection({
             </div>
           </FadeContent>
 
-          <div className="min-w-0 flex-1">
+          <FadeContent delay={0.06} yOffset={34} scale={0.98} className="min-w-0 flex-1">
             <SmoothGalleryRow
               items={galleryRow1}
               smoothProgress={smoothProgress}
@@ -547,11 +547,11 @@ export function ProjectGallerySection({
               onSelectItem={setActiveItemIndex}
               ariaLabel="Project preview gallery row 1"
             />
-          </div>
+          </FadeContent>
         </div>
 
         {/* Baris 2: Track Kartu Baris 2 Membentang Penuh dari Kiri */}
-        <div className="w-full">
+        <FadeContent delay={0.14} yOffset={38} scale={0.98} className="w-full">
           <SmoothGalleryRow
             items={galleryRow2}
             smoothProgress={smoothProgress}
@@ -560,7 +560,7 @@ export function ProjectGallerySection({
             onSelectItem={setActiveItemIndex}
             ariaLabel="Project preview gallery row 2"
           />
-        </div>
+        </FadeContent>
       </div>
 
       {typeof document !== 'undefined'

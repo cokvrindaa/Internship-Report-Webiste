@@ -12,16 +12,20 @@ interface FadeContentProps {
   delay?: number;
   duration?: number;
   yOffset?: number;
+  scale?: number;
   blur?: boolean;
+  viewportMargin?: string;
 }
 
 export function FadeContent({
   children,
   className = '',
   delay = 0,
-  duration = 0.65,
-  yOffset = 28,
+  duration = 0.72,
+  yOffset = 32,
+  scale = 1,
   blur = false,
+  viewportMargin = '0px 0px -16px 0px',
 }: FadeContentProps) {
   return (
     <motion.div
@@ -29,14 +33,16 @@ export function FadeContent({
       initial={{
         opacity: 0,
         y: yOffset,
+        ...(scale !== 1 ? { scale } : {}),
         ...(blur ? { filter: 'blur(8px)' } : {}),
       }}
       whileInView={{
         opacity: 1,
         y: 0,
+        ...(scale !== 1 ? { scale: 1 } : {}),
         ...(blur ? { filter: 'blur(0px)' } : {}),
       }}
-      viewport={{ once: false, amount: 'some', margin: '-32px 0px -32px 0px' }}
+      viewport={{ once: false, amount: 'some', margin: viewportMargin }}
       transition={{
         duration,
         delay,
