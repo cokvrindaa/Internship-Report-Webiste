@@ -1,3 +1,8 @@
+/**
+ * Komponen animasi teks BlurText (React Bits).
+ * Memecah kalimat menjadi kata per kata, lalu memunculkannya secara berurutan (stagger)
+ * dari kondisi blur + bergeser ke bawah menjadi tajam ketika memasuki viewport.
+ */
 import { useRef } from 'react';
 import { motion, useInView, useReducedMotion } from 'motion/react';
 
@@ -19,6 +24,7 @@ export function BlurText({
   yOffset = 16,
 }: BlurTextProps) {
   const containerRef = useRef<HTMLSpanElement>(null);
+  // Deteksi apakah elemen teks sedang terlihat di dalam layar
   const isInView = useInView(containerRef, { once: false, amount: 0.15 });
   const prefersReducedMotion = useReducedMotion();
   const words = text.split(' ');

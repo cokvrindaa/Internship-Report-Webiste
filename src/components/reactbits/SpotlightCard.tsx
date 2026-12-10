@@ -1,3 +1,8 @@
+/**
+ * Komponen kartu interaktif SpotlightCard (React Bits).
+ * Memancarkan efek sorotan cahaya radial lembut mengikuti posisi kursor di atas kartu gelap,
+ * diperbarui langsung via ref DOM tanpa memicu re-render React.
+ */
 import { type MouseEvent, type ReactNode, useRef } from 'react';
 
 interface SpotlightCardProps {
@@ -16,6 +21,7 @@ export function SpotlightCard({
   const cardRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
 
+  // Perbarui posisi gradien radial cahaya mengikuti koordinat mouse lokal di dalam kartu
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current || !glowRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
@@ -25,6 +31,7 @@ export function SpotlightCard({
     glowRef.current.style.background = `radial-gradient(${radius}px circle at ${x}px ${y}px, ${spotlightColor}, transparent 75%)`;
   };
 
+  // Sembunyikan cahaya sorotan saat kursor keluar dari kartu
   const handleMouseLeave = () => {
     if (!glowRef.current) return;
     glowRef.current.style.opacity = '0';

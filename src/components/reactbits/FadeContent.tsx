@@ -1,3 +1,8 @@
+/**
+ * Komponen pembungkus FadeContent (React Bits).
+ * Memberikan animasi muncul bertahap (fade-in + geser vertikal ringan + opsional blur)
+ * setiap kali elemen children memasuki viewport saat halaman digulir.
+ */
 import type { ReactNode } from 'react';
 import { motion } from 'motion/react';
 

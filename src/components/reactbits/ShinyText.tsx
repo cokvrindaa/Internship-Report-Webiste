@@ -1,3 +1,8 @@
+/**
+ * Komponen teks berkilau ShinyText (React Bits).
+ * Menggunakan gradasi teks transparan dan kelas CSS `.shiny-text` untuk menampilkan
+ * kilauan cahaya monokrom yang menyapu perlahan pada label badge kategori.
+ */
 interface ShinyTextProps {
   text: string;
   className?: string;

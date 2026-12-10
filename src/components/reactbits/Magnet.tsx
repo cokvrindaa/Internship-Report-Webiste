@@ -1,3 +1,8 @@
+/**
+ * Komponen efek magnet Magnet (React Bits).
+ * Membuat tombol atau elemen anak di dalamnya sedikit tertarik mengikuti posisi kursor
+ * saat di-hover di desktop, lalu membal kembali ke titik tengah ketika mouse menjauh.
+ */
 import { type MouseEvent, type ReactNode, useRef } from 'react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
 
@@ -15,12 +20,14 @@ export function Magnet({
   disabled = false,
 }: MagnetProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  // Nilai pergeseran X/Y yang diperhalus menggunakan pegas Motion
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
   const springX = useSpring(x, { stiffness: 280, damping: 20, mass: 0.4 });
   const springY = useSpring(y, { stiffness: 280, damping: 20, mass: 0.4 });
 
+  // Hitung jarak kursor terhadap pusat elemen lalu tarik sesuai faktor strength
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
     if (disabled || !containerRef.current) return;
     if (typeof window !== 'undefined' && !window.matchMedia('(pointer: fine)').matches) return;

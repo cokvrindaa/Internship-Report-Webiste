@@ -1,6 +1,12 @@
+/**
+ * Komponen daftar interaktif FlowingMenu (React Bits) untuk section Tools.
+ * Saat baris di-hover (desktop) atau di-tap (sentuh), tirai putih berisi marquee berjalan
+ * muncul tepat dari sisi terdekat (atas atau bawah) tempat kursor masuk/keluar.
+ */
 import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 import { animate, useReducedMotion } from 'motion/react';
 
+// Struktur satu item baris menu FlowingMenu
 export interface FlowingMenuItemData {
   id: string;
   label: string;
@@ -14,12 +20,14 @@ interface FlowingMenuProps {
   speedSeconds?: number;
 }
 
+// Menghitung kuadrat jarak Euclidean untuk membandingkan kedekatan titik pointer ke tepi elemen
 function distMetric(x: number, y: number, x2: number, y2: number): number {
   const xDiff = x - x2;
   const yDiff = y - y2;
   return xDiff * xDiff + yDiff * yDiff;
 }
 
+// Menentukan apakah kursor masuk/keluar paling dekat dengan sisi atas atau bawah baris
 function findClosestEdge(
   mouseX: number,
   mouseY: number,
@@ -51,6 +59,7 @@ function FlowingMenuRow({
   const marqueeInnerRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
+  // Animasi masuk/keluar tirai marquee putih berdasarkan arah tepi (atas/bawah)
   const animateIn = (edge: 'top' | 'bottom') => {
     if (!marqueeRef.current || !marqueeInnerRef.current) return;
     const fromY = edge === 'top' ? '-101%' : '101%';
@@ -136,6 +145,7 @@ function FlowingMenuRow({
     wasTouchActiveRef.current = isTouchActive;
   }, [isTouchActive]);
 
+  // Handler sentuhan (mobile/tablet) untuk buka-tutup tirai marquee lewat klik/tap
   const handleClick = () => {
     if (typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches) {
       return;
@@ -174,7 +184,7 @@ function FlowingMenuRow({
       onClick={handleClick}
       className="relative overflow-hidden border-t border-white/14 last:border-b"
     >
-      {/* Resting Row */}
+      {/* Tampilan Baris Normal Sebelum Hover */}
       <button
         type="button"
         aria-label={`${item.label} — ${item.subtitle}`}
@@ -194,7 +204,7 @@ function FlowingMenuRow({
         </span>
       </button>
 
-      {/* Directional Liquid Marquee Curtain */}
+      {/* Tirai Marquee Cair Berarah (Muncul dari atas/bawah sesuai posisi kursor) */}
       <div
         ref={marqueeRef}
         aria-hidden="true"

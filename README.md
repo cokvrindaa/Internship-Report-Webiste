@@ -1,4 +1,4 @@
-# Intership-Report-Webiste
+# Internship-Report-Webiste
 
 Portfolio & Internship Report website for **Cok Vrinda Chandra Dasa** — Full-Stack Web Developer Intern at **Red System** (PT Guna Teknologi Nusantara).
 

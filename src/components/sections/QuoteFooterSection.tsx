@@ -1,17 +1,24 @@
-import { useState } from 'react';
-import { Check, Copy } from 'lucide-react';
-import iconQuote from '../../assets/icon-quote.svg';
-import { NAV_LINKS } from '../../data/portfolio';
-import { BlurText } from '../reactbits/BlurText';
-import { FadeContent } from '../reactbits/FadeContent';
-import { Magnet } from '../reactbits/Magnet';
-import { SpotlightCard } from '../reactbits/SpotlightCard';
+/**
+ * Section penutup & footer utama ("Quote & Footer") (#quote dan #contact) di halaman beranda.
+ * Terdiri dari 3 bagian: kartu kutipan interaktif (SpotlightCard + BlurText), blok ajakan kontak
+ * dengan tombol salin email otomatis ke clipboard, serta wordmark raksasa "CokVrindaChandraDasa".
+ */
+import { useState } from "react";
+import { Check, Copy } from "lucide-react";
+import iconQuote from "../../assets/icon-quote.svg";
+import { NAV_LINKS } from "../../data/portfolio";
+import { BlurText } from "../reactbits/BlurText";
+import { FadeContent } from "../reactbits/FadeContent";
+import { Magnet } from "../reactbits/Magnet";
+import { SpotlightCard } from "../reactbits/SpotlightCard";
 
-const CONTACT_EMAIL = 'hello@cokvrinda.com';
+// Alamat email kontak utama yang disalin ke clipboard saat tombol diklik
+const CONTACT_EMAIL = "hello@cokvrinda.com";
 
 export function QuoteFooterSection() {
   const [copied, setCopied] = useState(false);
 
+  // Salin alamat email ke clipboard, atau buka aplikasi email default jika clipboard diblokir browser
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(CONTACT_EMAIL);
@@ -25,15 +32,15 @@ export function QuoteFooterSection() {
   return (
     <footer
       id="quote"
-      className="flex w-full flex-col gap-16 overflow-hidden rounded-[20px] bg-[#0f0f0f] pt-14 pb-10 text-white sm:rounded-[24px] sm:pt-16 lg:gap-[88px] lg:pt-[80px] lg:pb-[48px]"
+      className="flex w-full flex-col gap-10 overflow-hidden rounded-[20px] bg-[#0f0f0f] pt-10 pb-8 text-white sm:gap-16 sm:rounded-[24px] sm:pt-16 sm:pb-10 lg:gap-[88px] lg:pt-[80px] lg:pb-[48px]"
     >
-      {/* Part 1: Clean Photo-Free Bordered Quote Card (exact latest Figma edit) */}
-      <div className="w-full px-5 sm:px-10 lg:px-[80px]">
+      {/* Bagian 1: Kartu Kutipan Berbingkai Minimalis */}
+      <div className="w-full px-4 sm:px-10 lg:px-[80px]">
         <FadeContent>
           <SpotlightCard
             spotlightColor="rgba(255, 255, 255, 0.08)"
             radius={420}
-            className="mx-auto flex max-w-[1346px] flex-col gap-7 rounded-[24px] border border-white/16 bg-transparent px-6 py-10 sm:px-12 sm:py-12 lg:px-[64px] lg:py-[56px]"
+            className="mx-auto flex max-w-[1346px] flex-col gap-5 rounded-[24px] border border-white/16 bg-transparent px-5 py-7 sm:gap-7 sm:px-12 sm:py-12 lg:px-[64px] lg:py-[56px]"
           >
             <img
               src={iconQuote}
@@ -58,7 +65,7 @@ export function QuoteFooterSection() {
         </FadeContent>
       </div>
 
-      {/* Part 2: Centered Contact CTA Block */}
+      {/* Bagian 2: Blok Ajakan Kontak & Tombol Salin Email */}
       <div
         id="contact"
         className="flex w-full flex-col items-center justify-center gap-6 px-5 py-4 text-center sm:px-10 lg:px-[80px]"
@@ -66,53 +73,29 @@ export function QuoteFooterSection() {
         <FadeContent className="flex flex-col items-center gap-6">
           <h2
             data-cursor="text"
-            className="text-[32px] leading-[1.18] font-semibold tracking-[-0.02em] text-white sm:text-[44px] lg:text-[56px] lg:leading-[66px]"
+            className="text-[32px] leading-[1.18] font-semibold tracking-[-0.02em] text-white sm:text-[44px] lg:text-[80px] lg:leading-[66px]"
           >
-            That’s All About Me, Feel
-            <br />
-            Free to Say Hi!
+            Terimakasih | Apakah ada pertanyaan?
+
           </h2>
 
-          <p className="max-w-[540px] text-[14px] leading-[24px] text-[#999999] sm:text-[15px]">
-            Just send your amazing idea to my email or reach out anytime.
-            <br className="hidden sm:inline" /> I’m open for collaboration, web
-            projects, and new opportunities.
-          </p>
 
-          <Magnet strength={0.22}>
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              aria-label="Copy contact email hello@cokvrinda.com"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-[14px] text-[15px] leading-[20px] font-medium text-[#0f0f0f] transition-colors duration-200 hover:bg-[#e5e5e5]"
-            >
-              {copied ? (
-                <>
-                  <Check className="size-4" />
-                  <span>Copied {CONTACT_EMAIL}</span>
-                </>
-              ) : (
-                <>
-                  <span>{CONTACT_EMAIL}</span>
-                  <Copy className="size-3.5 opacity-60" />
-                </>
-              )}
-            </button>
-          </Magnet>
+
+        
         </FadeContent>
       </div>
 
-      {/* Part 3: Edge-to-Edge Wordmark + Bottom Footer Bar */}
+      {/* Bagian 3: Wordmark Lebar Penuh + Baris Hak Cipta & Navigasi Bawah */}
       <div className="flex w-full flex-col gap-8 lg:gap-9">
         <div
           className="flex w-full items-center justify-center overflow-hidden px-3 sm:px-5"
-          style={{ containerType: 'inline-size' }}
+          style={{ containerType: "inline-size" }}
         >
           <p
             data-cursor="text"
             className="w-full text-center text-[clamp(1.25rem,8.0cqi,10.5rem)] leading-[1.03] font-medium tracking-[-0.03em] whitespace-nowrap text-white select-none"
           >
-            CokVrindaChandraDasa
+            CokordaVrindavanChandraDasa
           </p>
         </div>
 

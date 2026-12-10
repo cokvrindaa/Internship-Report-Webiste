@@ -1,3 +1,8 @@
+/**
+ * Komponen animasi angka CountUp (React Bits).
+ * Menghitung naik secara mulus dari nilai awal (from) menuju nilai target (to)
+ * ketika elemen masuk ke viewport, dengan dukungan angka desimal serta awalan/akhiran.
+ */
 import { useEffect, useRef, useState } from 'react';
 import { animate, useInView, useReducedMotion } from 'motion/react';
 
@@ -29,6 +34,7 @@ export function CountUp({
     prefersReducedMotion ? to.toFixed(decimals) : from.toFixed(decimals),
   );
 
+  // Jalankan interpolasi angka saat terlihat di layar dan reset jika keluar viewport
   useEffect(() => {
     if (prefersReducedMotion) {
       setDisplay(to.toFixed(decimals));

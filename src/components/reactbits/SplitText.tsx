@@ -1,3 +1,8 @@
+/**
+ * Komponen tipografi SplitText (React Bits).
+ * Memecah teks menjadi per karakter ('chars') atau per kata ('words') di dalam wrapper
+ * bertopeng (masked overflow-hidden), lalu memunculkannya dari bawah ke atas secara berurutan.
+ */
 import { useRef } from 'react';
 import { motion, useInView, useReducedMotion } from 'motion/react';
 
@@ -25,6 +30,7 @@ export function SplitText({
   const containerRef = useRef<HTMLSpanElement>(null);
   const isInView = useInView(containerRef, { once: false, amount: 0.1 });
   const prefersReducedMotion = useReducedMotion();
+  // Pisahkan teks menjadi array karakter atau kata tergantung mode splitBy
   const units = splitBy === 'words' ? text.split(' ') : Array.from(text);
   const shouldAnimate = Boolean(prefersReducedMotion || triggerOnMount || isInView);
 

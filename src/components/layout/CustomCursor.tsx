@@ -1,8 +1,15 @@
+/**
+ * Komponen kursor kustom bundar adaptif berbasis Motion + Portal DOM.
+ * Secara otomatis menyesuaikan bentuk dan warna kursor saat melewati latar terang/gelap
+ * (via mix-blend-difference) serta berubah wujud saat hover pada tautan, teks besar,
+ * kartu proyek ("VIEW ↗"), foto/media (cincin berlubang), atau kolom input.
+ */
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
 
+// Variasi tampilan kursor kustom sesuai elemen yang disentuh pointer
 type CursorVariant = 'default' | 'pointer' | 'text' | 'view' | 'media' | 'input';
 
 interface CursorVisualState {
@@ -10,17 +17,20 @@ interface CursorVisualState {
   label: string;
 }
 
+// Status awal kursor ketika berada di area netral
 const DEFAULT_STATE: CursorVisualState = {
   variant: 'default',
   label: '',
 };
 
+// Konfigurasi pegas animasi untuk cincin pengikut agar halus namun responsif
 const SPRING_CONFIG = {
   stiffness: 420,
   damping: 30,
   mass: 0.42,
 };
 
+// Mendeteksi varian kursor berdasarkan atribut data-cursor atau tag HTML di bawah pointer
 function resolveCursorState(target: Element | null): CursorVisualState {
   if (!target) return DEFAULT_STATE;
 
@@ -71,7 +81,7 @@ export function CustomCursor() {
   const lastPointRef = useRef<{ x: number; y: number }>({ x: -120, y: -120 });
   const stateRef = useRef<CursorVisualState>(DEFAULT_STATE);
 
-  // Detect fine desktop mouse pointer & respect prefers-reduced-motion
+  // Deteksi perangkat mouse presisi (bukan layar sentuh) & hormati preferensi reduced-motion
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
@@ -99,7 +109,7 @@ export function CustomCursor() {
     };
   }, []);
 
-  // Hide native cursor only while active mouse cursor is visible
+  // Sembunyikan kursor bawaan hanya ketika kursor mouse kustom aktif dan terlihat
   useEffect(() => {
     if (!isEligible || !isVisible) {
       document.documentElement.classList.remove('has-custom-cursor');
@@ -112,7 +122,7 @@ export function CustomCursor() {
     };
   }, [isEligible, isVisible]);
 
-  // Attach global pointer, scroll, and click listeners (zero re-renders during steady movement)
+  // Pasang listener pointer, scroll, dan keyboard global (tanpa re-render berlebihan saat menggerakkan mouse)
   useEffect(() => {
     if (!isEligible) return;
 
@@ -260,7 +270,7 @@ export function CustomCursor() {
 
   return createPortal(
     <>
-      {/* 1A. Adaptive Mix-Blend-Difference Outer Circle (auto-inverts white <-> black across backgrounds) */}
+      {/* 1A. Lingkaran luar adaptif (otomatis membalik putih <-> hitam sesuai latar) */}
       <motion.div
         aria-hidden="true"
         data-custom-cursor="ring"
@@ -297,7 +307,7 @@ export function CustomCursor() {
         </div>
       </motion.div>
 
-      {/* 1B. Adaptive Mix-Blend-Difference Zero-Lag Precision Dot */}
+      {/* 1B. Titik presisi tengah tanpa jeda (zero-lag) dengan mix-blend-difference */}
       <motion.div
         aria-hidden="true"
         data-custom-cursor="dot"
@@ -325,7 +335,7 @@ export function CustomCursor() {
         </div>
       </motion.div>
 
-      {/* 2A. Normal-Blend Project Action Badge ("VIEW ↗") */}
+      {/* 2A. Badge lingkaran gelap penuh untuk kartu proyek ("VIEW ↗" / "PREVIEW ↗") */}
       <motion.div
         aria-hidden="true"
         data-custom-cursor="badge"
@@ -357,7 +367,7 @@ export function CustomCursor() {
         </div>
       </motion.div>
 
-      {/* 2B. Normal-Blend Hollow Media Ring (keeps full-color portraits & photos crystal clear) */}
+      {/* 2B. Cincin transparan khusus media/foto agar warna asli gambar tetap jernih */}
       <motion.div
         aria-hidden="true"
         data-custom-cursor="media-ring"
@@ -384,7 +394,7 @@ export function CustomCursor() {
         </div>
       </motion.div>
 
-      {/* 2C. Normal-Blend Precision Dot inside Media Ring */}
+      {/* 2C. Titik tengah di dalam cincin media */}
       <motion.div
         aria-hidden="true"
         data-custom-cursor="media-dot"

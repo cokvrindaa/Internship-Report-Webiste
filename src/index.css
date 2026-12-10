@@ -1,9 +1,15 @@
+/**
+ * Stylesheet global aplikasi berbasis Tailwind CSS v4.
+ * Berisi token warna desain portofolio monokrom, konfigurasi smooth scroll Lenis,
+ * aturan kursor kustom, keyframe animasi teks/marquee, dan gaya scrollbar.
+ */
 @import "tailwindcss";
 
+/* Konfigurasi tema Tailwind CSS v4 dan palet warna dari desain Figma */
 @theme {
   --font-sans: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-  /* Figma Portfolio Tokens */
+  /* Token Warna Portofolio Monokrom */
   --color-canvas-dark: #0f0f0f;
   --color-surface-cta: #ffffff;
   --color-surface-card-dark: #1a1a1a;
@@ -20,6 +26,7 @@
   --color-border-light-subtle: #e5e5e5;
 }
 
+/* Variabel CSS root untuk penggunaan umum di luar utilitas Tailwind */
 :root {
   --bg-canvas: #0f0f0f;
   --surface-cta-primary: #ffffff;
@@ -43,11 +50,13 @@
 }
 
 @layer base {
+  /* Pastikan overflow horizontal dipotong tanpa merusak position: sticky */
   html {
     font-family: var(--font-sans);
     overflow-x: clip;
   }
 
+  /* Integrasi tinggi halaman untuk library smooth scroll Lenis */
   html.lenis,
   html.lenis body {
     height: auto;
@@ -72,12 +81,14 @@
     cursor: pointer;
   }
 
+  /* Sembunyikan kursor bawaan browser saat kursor kustom bundar aktif */
   html.has-custom-cursor,
   html.has-custom-cursor * {
     cursor: none !important;
   }
 }
 
+/* Animasi kilau (shimmer) untuk komponen ShinyText */
 @keyframes shiny-sweep {
   0% {
     background-position: 100% center;
@@ -87,6 +98,7 @@
   }
 }
 
+/* Animasi marquee berjalan tanpa putus untuk komponen FlowingMenu */
 @keyframes flowing-marquee {
   0% {
     transform: translate3d(0, 0, 0);
@@ -106,6 +118,7 @@
   will-change: transform;
 }
 
+/* Hormati preferensi aksesibilitas pengguna yang mengurangi gerak/animasi */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -116,7 +129,7 @@
   }
 }
 
-/* Custom sleek monochrome scrollbar */
+/* Desain scrollbar monokrom minimalis */
 ::-webkit-scrollbar {
   width: 8px;
 }

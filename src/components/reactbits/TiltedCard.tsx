@@ -1,3 +1,8 @@
+/**
+ * Komponen efek kemiringan 3D TiltedCard (React Bits) untuk kartu proyek.
+ * Menghitung posisi pointer relatif terhadap kartu lalu memiringkannya secara perspektif
+ * (rotateX & rotateY) serta memperbesar sedikit saat di-hover pada perangkat mouse.
+ */
 import { type MouseEvent, type ReactNode, useRef } from 'react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
 
@@ -19,10 +24,12 @@ export function TiltedCard({
   const rotateY = useMotionValue(0);
   const scale = useMotionValue(1);
 
+  // Pegas halus agar perubahan sudut kemiringan terasa organik
   const springRotateX = useSpring(rotateX, { stiffness: 220, damping: 22 });
   const springRotateY = useSpring(rotateY, { stiffness: 220, damping: 22 });
   const springScale = useSpring(scale, { stiffness: 240, damping: 24 });
 
+  // Ubah koordinat kursor menjadi sudut kemiringan X/Y dan sedikit zoom
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current) return;
     if (typeof window !== 'undefined' && !window.matchMedia('(pointer: fine)').matches) return;

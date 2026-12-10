@@ -1,22 +1,44 @@
-import { useEffect, useState } from 'react';
+/**
+ * Komponen navigasi utama berbentuk tombol hamburger bulat mengambang di pojok kanan atas
+ * beserta drawer panel geser monokrom. Dirancang agar tidak menutupi konten di bagian atas layar,
+ * menyorot section yang sedang terlihat, serta mendukung navigasi balik dari halaman Project Preview.
+ */
+import { useEffect, useState, type MouseEvent } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '../../data/portfolio';
 import { Magnet } from '../reactbits/Magnet';
 
+// Daftar ID section yang diambil dari href NAV_LINKS untuk deteksi posisi scroll
 const SECTION_IDS = NAV_LINKS.map((item) => item.href.replace('#', ''));
 
-export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>('home');
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+interface NavbarProps {
+  currentPage?: 'home' | 'project-preview';
+  onNavigateHomeSection?: (href: string) => void;
+}
 
+export function Navbar({
+  currentPage = 'home',
+  onNavigateHomeSection,
+}: NavbarProps) {
+  // Section yang sedang aktif disorot & status buka/tutup drawer navigasi
+  const [activeSection, setActiveSection] = useState<string>('home');
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // Tutup drawer otomatis saat halaman berubah
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [currentPage]);
+
+  // Pantau posisi scroll untuk menyorot menu section yang sedang berada di viewport
   useEffect(() => {
     let ticking = false;
 
     const updateNavState = () => {
-      const y = window.scrollY;
-      setIsScrolled(y > 48);
+      if (currentPage === 'project-preview') {
+        setActiveSection('works');
+        ticking = false;
+        return;
+      }
 
       const triggerLine = window.innerHeight * 0.34;
       let current = 'home';
@@ -32,7 +54,7 @@ export function Navbar() {
         }
       }
 
-      // Highlight quote/footer when scrolled near bottom
+      // Sorot bagian Quote/Footer apabila pengguna sudah menggulir mendekati dasar halaman
       if (
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 80
@@ -58,143 +80,189 @@ export function Navbar() {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
     };
-  }, []);
+  }, [currentPage]);
 
+  // Hentikan smooth scroll sementara drawer terbuka dan dukung tombol Escape untuk menutup
   useEffect(() => {
-    if (!mobileMenuOpen) return;
+    if (!menuOpen) return;
+    window.__lenis?.stop();
+
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMobileMenuOpen(false);
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+      }
     };
+
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [mobileMenuOpen]);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.__lenis?.start();
+    };
+  }, [menuOpen]);
+
+  // Handler klik tautan menu: hidupkan lagi Lenis, tutup drawer, dan navigasikan ke beranda jika perlu
+  const handleLinkClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    window.__lenis?.start();
+    setMenuOpen(false);
+
+    if (currentPage === 'project-preview' && onNavigateHomeSection) {
+      event.preventDefault();
+      onNavigateHomeSection(href);
+    }
+  };
 
   return (
-    <div
-      className={`pointer-events-none fixed inset-x-0 top-0 z-40 transition-all duration-300 ease-out ${
-        isScrolled
-          ? 'px-3 pt-3 sm:px-6 sm:pt-4'
-          : 'px-3 pt-3 sm:px-[22px] sm:pt-[22px]'
-      }`}
-    >
-      <header
-        className={`pointer-events-auto mx-auto flex items-center justify-between gap-4 transition-all duration-300 ease-out ${
-          isScrolled
-            ? 'max-w-[1040px] rounded-full border border-white/15 bg-[#0f0f0f]/86 px-4 py-2.5 shadow-[0_14px_40px_rgba(0,0,0,0.28)] backdrop-blur-xl sm:px-6 sm:py-3'
-            : 'max-w-none rounded-[20px] border border-transparent bg-transparent px-5 py-5 sm:rounded-[24px] sm:px-6 sm:py-[26px] lg:px-10 lg:py-[30px]'
-        }`}
-      >
-        {/* Mobile Brand Label */}
-        <a
-          href="#home"
-          className="text-[16px] font-medium tracking-[-0.02em] text-white md:hidden"
-        >
-          CokVrinda.
-        </a>
-
-        {/* Desktop & Tablet Nav Links */}
-        <nav
-          aria-label="Primary Navigation"
-          className={`hidden items-center md:flex ${
-            isScrolled ? 'gap-4 lg:gap-8' : 'gap-4 lg:gap-10'
-          }`}
-        >
-          {NAV_LINKS.map((item) => {
-            const id = item.href.replace('#', '');
-            const isActive = activeSection === id;
-            return (
-              <a
-                key={item.label}
-                href={item.href}
-                aria-current={isActive ? 'page' : undefined}
-                className={`group relative whitespace-nowrap px-[2px] py-1 leading-[24px] transition-colors duration-200 ${
-                  isScrolled ? 'text-[14px] lg:text-[15px]' : 'text-[14px] lg:text-[16px]'
-                } ${
-                  isActive
-                    ? 'font-medium text-white'
-                    : 'font-normal text-[#d4d4d4] hover:text-white'
-                }`}
-              >
-                {item.label}
-                <span
-                  className={`absolute bottom-0 left-0 h-[1.5px] bg-white transition-all duration-300 ease-out ${
-                    isActive ? 'w-full' : 'w-0 group-hover:w-full'
-                  }`}
-                />
-              </a>
-            );
-          })}
-        </nav>
-
-        {/* Desktop & Tablet CTA */}
-        <div className="hidden shrink-0 md:block">
-          <Magnet strength={0.2}>
-            <a
-              href="#contact"
-              className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-white font-medium text-[#0f0f0f] transition-all duration-200 hover:bg-[#e5e5e5] ${
-                isScrolled
-                  ? 'px-5 py-2.5 text-[13px] leading-[18px] lg:text-[14px]'
-                  : 'px-5 py-3 text-[14px] leading-[20px] lg:px-6 lg:py-[14px] lg:text-[15px]'
-              }`}
-            >
-              Get in touch
-            </a>
-          </Magnet>
-        </div>
-
-        {/* Mobile Menu Trigger */}
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen((prev) => !prev)}
-          aria-expanded={mobileMenuOpen}
-          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex size-10 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white transition-colors hover:bg-white/15 md:hidden"
-        >
-          {mobileMenuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
-      </header>
-
-      {/* Floating Mobile Navigation Drawer */}
-      <AnimatePresence>
-        {mobileMenuOpen ? (
-          <motion.nav
-            aria-label="Mobile Navigation"
-            initial={{ opacity: 0, y: -8, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.98 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-auto mx-auto mt-2.5 max-w-[1040px] overflow-hidden rounded-[22px] border border-white/15 bg-[#0f0f0f]/95 px-4 py-4 shadow-[0_20px_48px_rgba(0,0,0,0.45)] backdrop-blur-xl md:hidden"
+    <>
+      {/* Tombol Pemicu Hamburger Mengambang di Pojok Kanan Atas */}
+      <div className="fixed top-5 right-5 z-50 sm:top-7 sm:right-7 lg:top-8 lg:right-9">
+        <Magnet strength={0.2}>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-controls="site-navigation-drawer"
+            aria-label={
+              menuOpen ? 'Close navigation menu' : 'Open navigation menu'
+            }
+            className={`inline-flex size-12 items-center justify-center rounded-full border shadow-[0_10px_30px_rgba(0,0,0,0.22)] backdrop-blur-xl transition-all duration-300 sm:size-[52px] ${
+              menuOpen
+                ? 'border-white bg-white text-[#0f0f0f] hover:bg-[#e5e5e5]'
+                : 'border-white/20 bg-[#141414]/90 text-white hover:scale-105 hover:border-white/45 hover:bg-[#0f0f0f]'
+            }`}
           >
-            <div className="flex flex-col gap-1.5">
-              {NAV_LINKS.map((item) => {
-                const id = item.href.replace('#', '');
-                const isActive = activeSection === id;
-                return (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`rounded-xl px-3.5 py-2.5 text-[15px] transition-colors ${
-                      isActive
-                        ? 'bg-white/12 font-medium text-white'
-                        : 'text-[#d4d4d4] hover:bg-white/8 hover:text-white'
-                    }`}
+            {/* Ikon 2 garis yang beranimasi menyilang membentuk tanda X */}
+            <span aria-hidden="true" className="relative h-3.5 w-[18px]">
+              <motion.span
+                initial={false}
+                animate={
+                  menuOpen
+                    ? { y: 6.25, rotate: 45 }
+                    : { y: 3.5, rotate: 0 }
+                }
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute top-0 left-0 h-[1.5px] w-full origin-center rounded-full bg-current"
+              />
+              <motion.span
+                initial={false}
+                animate={
+                  menuOpen
+                    ? { y: 6.25, rotate: -45 }
+                    : { y: 9.5, rotate: 0 }
+                }
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute top-0 left-0 h-[1.5px] w-full origin-center rounded-full bg-current"
+              />
+            </span>
+          </button>
+        </Magnet>
+      </div>
+
+      {/* Lapisan Latar & Panel Drawer Geser Monokrom */}
+      <AnimatePresence>
+        {menuOpen ? (
+          <>
+            {/* Backdrop gelap blur; klik di luar drawer akan menutup menu */}
+            <motion.div
+              key="nav-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              onClick={() => setMenuOpen(false)}
+              className="fixed inset-0 z-40 bg-black/45 backdrop-blur-[3px]"
+            />
+
+            {/* Panel Drawer Kanan */}
+            <motion.aside
+              key="nav-drawer"
+              id="site-navigation-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Site Navigation"
+              initial={{ x: '108%', opacity: 0.7 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: '108%', opacity: 0.7 }}
+              transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed top-3 right-3 bottom-3 z-40 flex w-[calc(100vw-24px)] max-w-[380px] flex-col justify-between overflow-y-auto rounded-[24px] border border-white/14 bg-[#0f0f0f]/96 p-6 pt-20 text-white shadow-[0_28px_80px_rgba(0,0,0,0.55)] backdrop-blur-2xl sm:top-5 sm:right-5 sm:bottom-5 sm:p-8 sm:pt-24"
+            >
+              {/* Daftar Tautan Navigasi Utama */}
+              <div className="flex flex-col">
+                <div className="border-b border-white/10 pb-4">
+                  <span
+                    data-cursor="text"
+                    className="inline-block text-[12px] font-medium tracking-[0.1em] text-[#737373] uppercase"
                   >
-                    {item.label}
+                    CokVrinda.
+                  </span>
+                </div>
+
+                <nav
+                  aria-label="Primary Navigation"
+                  className="mt-6 flex flex-col gap-1"
+                >
+                  {NAV_LINKS.map((item, idx) => {
+                    const id = item.href.replace('#', '');
+                    const isActive = activeSection === id;
+                    const indexLabel = String(idx + 1).padStart(2, '0');
+
+                    return (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        onClick={(event) => handleLinkClick(event, item.href)}
+                        aria-current={isActive ? 'page' : undefined}
+                        className={`group flex items-center justify-between rounded-xl px-2 py-2.5 transition-all duration-200 hover:translate-x-1.5 ${
+                          isActive
+                            ? 'text-white'
+                            : 'text-[#999999] hover:text-white'
+                        }`}
+                      >
+                        <div className="flex items-baseline gap-4">
+                          <span className="text-[11px] font-medium tracking-[0.06em] text-[#666666] transition-colors group-hover:text-[#999999]">
+                            {indexLabel}
+                          </span>
+                          <span className="text-[24px] leading-[1.2] font-medium tracking-[-0.02em] sm:text-[26px]">
+                            {item.label}
+                          </span>
+                        </div>
+
+                        <span
+                          aria-hidden="true"
+                          className={`size-1.5 rounded-full transition-opacity duration-200 ${
+                            isActive
+                              ? 'bg-white opacity-100'
+                              : 'bg-white/40 opacity-0 group-hover:opacity-60'
+                          }`}
+                        />
+                      </a>
+                    );
+                  })}
+                </nav>
+              </div>
+
+              {/* Tombol CTA Kontak & Keterangan Laporan di Bagian Bawah Drawer */}
+              <div className="mt-8 flex flex-col gap-4 border-t border-white/10 pt-6">
+                <Magnet strength={0.18} className="w-full">
+                  <a
+                    href="#contact"
+                    onClick={(event) => handleLinkClick(event, '#contact')}
+                    className="inline-flex w-full items-center justify-center rounded-full bg-white px-6 py-3.5 text-[15px] leading-[20px] font-medium text-[#0f0f0f] transition-colors duration-200 hover:bg-[#e5e5e5]"
+                  >
+                    Get in touch
                   </a>
-                );
-              })}
-              <a
-                href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="mt-2.5 inline-flex w-full items-center justify-center rounded-full bg-white px-6 py-3 text-[15px] font-medium text-[#0f0f0f]"
-              >
-                Get in touch
-              </a>
-            </div>
-          </motion.nav>
+                </Magnet>
+
+                <p className="text-center text-[11px] tracking-[0.04em] text-[#737373]">
+                  Red System · Internship Report 2026
+                </p>
+              </div>
+            </motion.aside>
+          </>
         ) : null}
       </AnimatePresence>
-    </div>
+    </>
   );
 }

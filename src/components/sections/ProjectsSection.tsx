@@ -1,3 +1,9 @@
+/**
+ * Section daftar proyek "Projects." (#works) pada halaman beranda.
+ * Menyediakan filter kategori interaktif (All / Web / UI / QA), grid kartu 3 kolom dengan efek
+ * kemiringan 3D (TiltedCard), navigasi ke halaman preview penuh untuk proyek dengan previewPath
+ * (seperti Lummora Villa), serta modal ringkasan detail untuk proyek lainnya.
+ */
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, X } from 'lucide-react';
@@ -11,15 +17,22 @@ import {
 import { FadeContent } from '../reactbits/FadeContent';
 import { TiltedCard } from '../reactbits/TiltedCard';
 
-export function ProjectsSection() {
+interface ProjectsSectionProps {
+  onOpenProjectPreview?: (path: string) => void;
+}
+
+export function ProjectsSection({ onOpenProjectPreview }: ProjectsSectionProps) {
+  // Filter kategori aktif dan data proyek yang sedang dibuka di modal detail
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>('All');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
+  // Saring daftar proyek sesuai tab filter yang dipilih
   const visibleProjects =
     activeFilter === 'All'
       ? PROJECTS_LIST
       : PROJECTS_LIST.filter((project) => project.filter === activeFilter);
 
+  // Jeda scroll Lenis selama modal detail proyek terbuka dan tutup saat tombol Escape ditekan
   useEffect(() => {
     if (!selectedProject) return;
     window.__lenis?.stop();
@@ -36,10 +49,10 @@ export function ProjectsSection() {
   return (
     <section
       id="works"
-      className="w-full px-5 pt-24 pb-28 sm:px-10 sm:pt-32 sm:pb-36 lg:px-[80px] lg:pt-[148px] lg:pb-[184px]"
+      className="w-full px-4 pt-12 pb-14 sm:px-10 sm:pt-24 sm:pb-28 lg:px-[80px] lg:pt-[148px] lg:pb-[184px]"
     >
-      <div className="mx-auto flex max-w-[1346px] flex-col gap-8">
-        {/* Top Editorial Header */}
+      <div className="mx-auto flex max-w-[1346px] flex-col gap-6 sm:gap-8">
+        {/* Header Editorial & Kontrol Filter */}
         <FadeContent className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
           <h2
             data-cursor="text"
@@ -49,7 +62,7 @@ export function ProjectsSection() {
           </h2>
 
           <div className="flex flex-wrap items-center gap-5 sm:gap-10 lg:gap-[72px]">
-            {/* Interactive Category Index */}
+            {/* Tab Kategori Proyek */}
             <div
               role="tablist"
               aria-label="Filter projects by category"
@@ -82,7 +95,7 @@ export function ProjectsSection() {
               })}
             </div>
 
-            {/* Selected Works Tag */}
+            {/* Tag Reset Semua Proyek Terpilih */}
             <button
               type="button"
               onClick={() => setActiveFilter('All')}
@@ -101,7 +114,7 @@ export function ProjectsSection() {
           </div>
         </FadeContent>
 
-        {/* Staggered 3-Column Gallery Grid */}
+        {/* Grid Galeri Proyek 3 Kolom Asimetris */}
         <motion.div
           layout
           className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 lg:grid-cols-3"
@@ -110,8 +123,8 @@ export function ProjectsSection() {
             {visibleProjects.map((project, index) => {
               const heightClass =
                 activeFilter === 'All' && project.tallOnDesktop
-                  ? 'h-[440px] sm:h-[500px] lg:h-[613px]'
-                  : 'h-[440px] sm:h-[500px] lg:h-[540px]';
+                  ? 'h-[360px] sm:h-[480px] lg:h-[613px]'
+                  : 'h-[360px] sm:h-[480px] lg:h-[540px]';
 
               return (
                 <motion.div
@@ -131,28 +144,56 @@ export function ProjectsSection() {
                     <button
                       type="button"
                       data-cursor="view"
-                      data-cursor-label="VIEW"
-                      onClick={() => setSelectedProject(project)}
-                      aria-label={`View details for ${project.title}`}
+                      data-cursor-label={project.previewPath ? 'PREVIEW' : 'VIEW'}
+                      onClick={() => {
+                        if (project.previewPath && onOpenProjectPreview) {
+                          onOpenProjectPreview(project.previewPath);
+                        } else {
+                          setSelectedProject(project);
+                        }
+                      }}
+                      aria-label={
+                        project.previewPath
+                          ? `Open preview page for ${project.title}`
+                          : `View details for ${project.title}`
+                      }
                       className={`group relative flex w-full flex-col justify-end overflow-hidden rounded-[20px] bg-[#eaeaea] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0f0f0f] ${heightClass}`}
                     >
-                      {/* Top-right hover cue */}
+                      {/* Gambar Thumbnail Proyek (Opsional) */}
+                      {project.thumbnail ? (
+                        <img
+                          src={project.thumbnail}
+                          alt={project.thumbnailAlt ?? project.title}
+                          loading="lazy"
+                          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                        />
+                      ) : null}
+
+                      {/* Badge Penanda Proyek Utama di Pojok Kiri Atas (Opsional) */}
+                      {project.badge ? (
+                        <span className="pointer-events-none absolute top-5 left-5 z-20 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.01em] text-[#0f0f0f] shadow-sm backdrop-blur-sm">
+                          <span aria-hidden="true" className="size-1.5 rounded-full bg-[#0f0f0f]" />
+                          {project.badge}
+                        </span>
+                      ) : null}
+
+                      {/* Label Petunjuk di Pojok Kanan Atas Saat Hover */}
                       <span className="pointer-events-none absolute top-5 right-5 z-20 inline-flex items-center gap-1 rounded-full bg-[#0f0f0f]/80 px-3 py-1.5 text-[11px] font-medium text-white opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                        Details
+                        {project.previewPath ? 'Preview' : 'Details'}
                         <ArrowUpRight className="size-3.5" />
                       </span>
 
-                      {/* Bottom 4-Stop Black Fade Scrim matching Figma */}
+                      {/* Lapisan Gradasi Gelap 4-Titik di Bawah Kartu */}
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] transition-opacity duration-300 group-hover:opacity-100"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[55%] transition-opacity duration-300 group-hover:opacity-100"
                         style={{
                           backgroundImage:
                             'linear-gradient(180deg, rgba(9, 9, 9, 0) 0%, rgba(9, 9, 9, 0.35) 38%, rgba(9, 9, 9, 0.86) 72%, rgba(9, 9, 9, 0.98) 100%)',
                         }}
                       />
 
-                      {/* In-Card White Caption */}
+                      {/* Judul & Kategori Putih di Dalam Kartu */}
                       <div className="relative z-10 flex flex-col gap-1 px-7 pb-7 transition-transform duration-300 group-hover:-translate-y-1">
                         <h3 className="text-[17px] leading-[22px] font-bold tracking-[-0.005em] text-white">
                           {project.title}
@@ -170,7 +211,7 @@ export function ProjectsSection() {
         </motion.div>
       </div>
 
-      {/* Monochrome Project Detail Modal */}
+      {/* Modal Detail Proyek Monokrom */}
       <AnimatePresence>
         {selectedProject ? (
           <motion.div

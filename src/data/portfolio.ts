@@ -1,139 +1,113 @@
+/**
+ * Data statis utama untuk halaman beranda Portofolio & Laporan PKL.
+ * Berisi daftar menu navigasi, produk dan layanan Red System (Bab 2.5 laporan PKL),
+ * daftar keahlian (skills), tools yang digunakan, serta daftar proyek pilihan.
+ */
+import koskosanHeroLaptop from "../assets/koskosan-hero-laptop.jpg";
+import lummoraHeroMobile from "../assets/lummora-hero-mobile.png";
+import redsystemAkunta from "../assets/redsystem-akunta.png";
+import redsystemForstaff from "../assets/redsystem-forstaff.png";
+import redsystemGtpos from "../assets/redsystem-gtpos.jpg";
+import redsystemWebPortfolio from "../assets/redsystem-web-portfolio.png";
+import sepatuHeroLaptop from "../assets/sepatu-hero-laptop.jpg";
+
+// Struktur satu item tautan navigasi pada drawer menu
 export interface NavLinkItem {
   label: string;
   href: string;
 }
 
+// Daftar tautan section yang ditampilkan pada menu hamburger
 export const NAV_LINKS: NavLinkItem[] = [
-  { label: 'Home', href: '#home' },
-  { label: 'Company', href: '#company' },
-  { label: 'Service', href: '#service' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Tools', href: '#tools' },
-  { label: 'Works', href: '#works' },
-  { label: 'Quote', href: '#quote' },
+  { label: "Home", href: "#home" },
+  { label: "Company", href: "#company" },
+  { label: "Service", href: "#service" },
+  { label: "Skills", href: "#skills" },
+  { label: "Tools", href: "#tools" },
+  { label: "Works", href: "#works" },
+  { label: "Quote", href: "#quote" },
 ];
 
-export type ErpTabId = 'Overview' | 'Modules' | 'Clients' | 'Analytics';
-
-export interface ErpTabState {
-  id: ErpTabId;
-  kpi1Label: string;
-  kpi1Value: number;
-  kpi1Decimals?: number;
-  kpi1Suffix?: string;
-  kpi1Tag: string;
-  kpi2Label: string;
-  kpi2Value: number;
-  kpi2Decimals?: number;
-  kpi2Suffix?: string;
-  kpi2Tag: string;
-  chartTitle: string;
-  chartPeriod: string;
-  bars: number[];
-  peakIndex: number;
-  secondaryIndices: number[];
-  statusText: string;
-  statusRight: string;
+// Struktur satu item produk/jasa Red System untuk carousel CompanyServicesSection
+export interface ServiceSlideItem {
+  id: string;
+  badge: string;
+  sectionTag: string;
+  image: string;
+  imageAlt: string;
+  title: string;
+  caption: string;
 }
 
-export const ERP_TABS: Record<ErpTabId, ErpTabState> = {
-  Overview: {
-    id: 'Overview',
-    kpi1Label: 'Active Modules',
-    kpi1Value: 24,
-    kpi1Tag: '+18%',
-    kpi2Label: 'System Uptime',
-    kpi2Value: 99.9,
-    kpi2Decimals: 1,
-    kpi2Suffix: '%',
-    kpi2Tag: 'SLA',
-    chartTitle: 'System Throughput',
-    chartPeriod: 'Last 10 sprints',
-    bars: [28, 44, 34, 58, 46, 72, 62, 84, 66, 76],
-    peakIndex: 7,
-    secondaryIndices: [5, 9],
-    statusText: 'Laravel API · Production',
-    statusRight: 'Synced',
+// Daftar 4 produk & jasa Red System berdasarkan Bab 2.5 Laporan PKL
+export const SERVICE_SLIDES: ServiceSlideItem[] = [
+  {
+    id: "web-development",
+    badge: "WEBSITE DEVELOPMENT",
+    sectionTag: "2.5.1 · Jasa Pembuatan Website",
+    image: redsystemWebPortfolio,
+    imageAlt:
+      "Portofolio jasa pembuatan website Red System — My Kind of Beauty, Lingkar Medika, Diamond Journey Travel",
+    title: "Jasa Pembuatan Website",
+    caption:
+      "Red System menawarkan layanan pengembangan website premium yang disesuaikan dengan kebutuhan bisnis, dilengkapi fitur spesifik serta teknologi dan framework modern.",
   },
-  Modules: {
-    id: 'Modules',
-    kpi1Label: 'Core Packages',
-    kpi1Value: 16,
-    kpi1Tag: 'v2.4',
-    kpi2Label: 'API Endpoints',
-    kpi2Value: 142,
-    kpi2Tag: 'REST',
-    chartTitle: 'Module Usage Load',
-    chartPeriod: 'Active workspaces',
-    bars: [40, 52, 64, 48, 70, 56, 84, 68, 74, 60],
-    peakIndex: 6,
-    secondaryIndices: [4, 8],
-    statusText: 'Inventory · Finance · HR',
-    statusRight: 'Online',
+  {
+    id: "forstaff",
+    badge: "DIGITAL PLATFORM · FORSTAFF",
+    sectionTag: "2.5.2 · Platform Digital",
+    image: redsystemForstaff,
+    imageAlt: "Tampilan dashboard HRD platform digital Forstaff",
+    title: "Forstaff — Platform HR Digital",
+    caption:
+      "Forstaff adalah platform HR digital serba ada yang menyederhanakan perjalanan tenaga kerja dari onboarding hingga offboarding, lengkap dengan presensi pengenalan wajah dan analitik KPI.",
   },
-  Clients: {
-    id: 'Clients',
-    kpi1Label: 'Active Tenants',
-    kpi1Value: 38,
-    kpi1Tag: 'Bali',
-    kpi2Label: 'Retention Rate',
-    kpi2Value: 96.5,
-    kpi2Decimals: 1,
-    kpi2Suffix: '%',
-    kpi2Tag: 'YTD',
-    chartTitle: 'Onboarding Velocity',
-    chartPeriod: 'Quarterly growth',
-    bars: [24, 32, 42, 46, 54, 60, 68, 72, 84, 78],
-    peakIndex: 8,
-    secondaryIndices: [6, 9],
-    statusText: 'R.E.D. Group Ecosystem',
-    statusRight: 'Verified',
+  {
+    id: "akunta",
+    badge: "DIGITAL PLATFORM · AKUNTA",
+    sectionTag: "2.5.2 · Platform Digital",
+    image: redsystemAkunta,
+    imageAlt: "Tampilan dashboard akuntansi platform digital Akunta",
+    title: "Akunta — Perangkat Lunak Akuntansi",
+    caption:
+      "Akunta adalah perangkat lunak akuntansi andal dan ramah pengguna untuk kendali penuh manajemen keuangan perusahaan melalui pelaporan yang akurat dan real-time.",
   },
-  Analytics: {
-    id: 'Analytics',
-    kpi1Label: 'Avg Response',
-    kpi1Value: 48,
-    kpi1Suffix: 'ms',
-    kpi1Tag: 'P95',
-    kpi2Label: 'Tests Passing',
-    kpi2Value: 100,
-    kpi2Suffix: '%',
-    kpi2Tag: 'CI/CD',
-    chartTitle: 'Query Performance',
-    chartPeriod: 'Last 10 deploys',
-    bars: [58, 62, 54, 70, 66, 76, 72, 80, 74, 84],
-    peakIndex: 9,
-    secondaryIndices: [5, 7],
-    statusText: 'Automated QA Pipeline',
-    statusRight: 'Healthy',
+  {
+    id: "gt-pos",
+    badge: "DIGITAL PLATFORM · GT-POS",
+    sectionTag: "2.5.2 · Platform Digital",
+    image: redsystemGtpos,
+    imageAlt: "Tampilan dashboard sistem Point of Sale GT-POS",
+    title: "GT-POS — Sistem Point of Sale",
+    caption:
+      "GT-POS adalah sistem Point of Sale yang andal, mudah digunakan, dan fleksibel untuk berbagai bisnis dari toko ritel hingga gerai F&B sesuai kebutuhan operasional.",
   },
-};
+];
 
+// Struktur data satu keahlian yang dipelajari selama PKL
 export interface SkillItem {
   title: string;
   description: string;
 }
 
+// Daftar 3 keahlian utama (Full-Stack, UI/UX Design, dan QA Testing)
 export const SKILLS_LIST: SkillItem[] = [
   {
-    title: '- Full-Stack Web Development',
+    title: "- Full-Stack Web Development",
     description:
-      'Built and maintained dynamic web applications using Laravel and PHP, covering MVC architecture, database design, routing, authentication, and clean RESTful integrations tailored for real business operations.',
+      "Membangun aplikasi web dinamis dari perancangan tampilan front-end (Blade, CSS, JavaScript) hingga pengelolaan back-end, migrasi database MySQL, panel admin CRUD dengan Filament 5, serta penerapan arsitektur MVC di Laravel 13. ",
   },
   {
-    title: '- Web & User Interface Design',
+    title: "- Application Testing ",
     description:
-      'Designed clean, responsive, and user-focused web interfaces in Figma and Tailwind CSS—translating business requirements into cohesive design systems, clear visual hierarchy, and smooth user flows.',
-  },
-  {
-    title: '- Application Testing & QA',
-    description:
-      'Practiced structured functional and end-to-end application testing to catch edge cases early, validate user flows, document bug reports clearly, and ensure reliable production releases.',
+      "Pembina memberikan saya tugas untuk mengecek webiste dengan metode blackbox testing. Ini berguna sebagai kritikan dan saran dari segi pengealaman pengguna dalam pengembangan webiste yang perusahaan sediakan.",
   },
 ];
 
-export type ToolIconKey = 'laravel' | 'react' | 'figma' | 'database' | 'qa';
+// Kunci ikon yang dipetakan ke komponen SVG di ToolsSection
+export type ToolIconKey = "laravel" | "frontend" | "editor" | "database" | "deploy";
 
+// Struktur satu item teknologi/tool pada daftar FlowingMenu
 export interface ToolItem {
   id: string;
   label: string;
@@ -142,107 +116,127 @@ export interface ToolItem {
   iconKey: ToolIconKey;
 }
 
+// Daftar 5 perangkat dan teknologi utama yang digunakan selama PKL di Red System (Bab III)
 export const TOOLS_LIST: ToolItem[] = [
   {
-    id: 'laravel',
-    label: 'Laravel & PHP',
-    subtitle: 'Full-Stack Backend & MVC',
-    tags: ['Laravel 11', 'PHP 8', 'Eloquent ORM', 'RESTful APIs'],
-    iconKey: 'laravel',
+    id: "laravel-filament",
+    label: "Laravel 13 & Filament 5",
+    subtitle: "Framework Back-End MVC & Panel Admin",
+    tags: ["Laravel 13", "Filament 5", "Arsitektur MVC", "Panel Admin CRUD"],
+    iconKey: "laravel",
   },
   {
-    id: 'react',
-    label: 'React & Tailwind',
-    subtitle: 'Interactive Modern Frontend',
-    tags: ['React 19', 'TypeScript', 'Tailwind CSS', 'Motion UI'],
-    iconKey: 'react',
+    id: "frontend",
+    label: "Blade, CSS & JavaScript",
+    subtitle: "Tampilan Front-End & Interaktivitas",
+    tags: ["Template Blade", "Desain Responsif", "Slider Swiper", "Komponen Modular"],
+    iconKey: "frontend",
   },
   {
-    id: 'figma',
-    label: 'Figma',
-    subtitle: 'UI/UX & Design Systems',
-    tags: ['Design Tokens', 'Auto Layout', 'Prototyping', 'Wireframes'],
-    iconKey: 'figma',
+    id: "vscode-antigravity",
+    label: "VS Code & Antigravity",
+    subtitle: "Editor Kode & Asisten AI Pengembangan",
+    tags: ["Visual Studio Code", "Google Antigravity", "Pengkodean Cepat", "Debugging"],
+    iconKey: "editor",
   },
   {
-    id: 'mysql',
-    label: 'MySQL & API',
-    subtitle: 'Database & Integration',
-    tags: ['Schema Design', 'Migrations', 'Postman', 'JSON APIs'],
-    iconKey: 'database',
+    id: "laragon-mysql",
+    label: "Laragon & MySQL",
+    subtitle: "Server Lokal & Manajemen Basis Data",
+    tags: ["Laragon", "phpMyAdmin", "Migrasi Database", "Konfigurasi .env"],
+    iconKey: "database",
   },
   {
-    id: 'qa',
-    label: 'QA & Git Flow',
-    subtitle: 'Testing & Version Control',
-    tags: ['E2E Testing', 'Bug Reports', 'Git & GitHub', 'Release QA'],
-    iconKey: 'qa',
+    id: "github-hosting-qa",
+    label: "GitHub, Hosting & QA",
+    subtitle: "Publikasi Website & Uji Coba Aplikasi",
+    tags: ["Repositori GitHub", "Deploy Hosting", "Referensi Dribbble", "Testing Forstaff"],
+    iconKey: "deploy",
   },
 ];
 
-export type ProjectFilter = 'All' | 'Web' | 'UI' | 'QA';
+// Kategori filter proyek di section Works
+export type ProjectFilter = "All" | "Web" | "UI" | "QA";
 
+// Struktur data lengkap satu kartu proyek (termasuk isi modal detail dan rute preview)
 export interface ProjectItem {
   id: string;
   title: string;
   category: string;
-  filter: Exclude<ProjectFilter, 'All'>;
+  filter: Exclude<ProjectFilter, "All">;
   tallOnDesktop: boolean;
   year: string;
+  badge?: string;
+  previewPath?: string;
+  thumbnail?: string;
+  thumbnailAlt?: string;
   summary: string;
   deliverables: string[];
   stack: string[];
 }
 
-export const PROJECT_FILTERS: ProjectFilter[] = ['All', 'Web', 'UI', 'QA'];
+// Opsi tab filter yang tampil di pojok kanan atas section Projects
+export const PROJECT_FILTERS: ProjectFilter[] = ["All", "Web", "UI", "QA"];
 
+// Daftar proyek PKL dan studi kasus terpilih
 export const PROJECTS_LIST: ProjectItem[] = [
   {
-    id: 'red-erp',
-    title: 'RED ERP © WEB APP',
-    category: 'Full-Stack, Laravel',
-    filter: 'Web',
+    id: "lummora-villa",
+    title: "LUMMORA © VILLA",
+    category: "Full-Stack, Laravel 13 · Filament 5",
+    filter: "Web",
     tallOnDesktop: true,
-    year: '2026',
+    year: "2026",
+    badge: "Main Project",
+    previewPath: "/projects/lummora-villa",
+    thumbnail: lummoraHeroMobile,
+    thumbnailAlt: "Lummora Villa mobile booking interface preview",
     summary:
-      'Modular enterprise resource planning platform engineered with Laravel & relational database schemas to streamline multi-department inventory, finance, and reporting workflows.',
+      "Minimalist luxury villa landing page and admin dashboard built with Laravel 13 and Filament 5, presenting services, facilities, room availability, and booking flows.",
     deliverables: [
-      'Role-based access control & auth workflows',
-      'Clean MVC backend modules & REST APIs',
-      'Responsive operational dashboard views',
+      "Public luxury villa showcase & responsive mobile catalog",
+      "Filament 5 admin dashboard for rooms, bookings & analytics",
+      "Clean Laravel 13 MVC architecture & Eloquent ORM models",
     ],
-    stack: ['Laravel', 'PHP', 'MySQL', 'Tailwind CSS'],
+    stack: ["Laravel 13", "Filament 5", "PHP 8", "MySQL", "Tailwind CSS"],
   },
   {
-    id: 'forstaff-ui',
-    title: 'FORSTAFF © HR UI',
-    category: 'UI/UX, Web Design',
-    filter: 'UI',
+    id: "sepatu-store",
+    title: "SEPATU © STORE",
+    category: "Full-Stack, Laravel · Filament · E-Commerce",
+    filter: "Web",
     tallOnDesktop: false,
-    year: '2026',
+    year: "2026",
+    thumbnail: sepatuHeroLaptop,
+    thumbnailAlt: "Tampilan halaman utama Sepatu Store pada mockup laptop MacBook Pro",
+    previewPath: "/projects/sepatu-store",
     summary:
-      'Modern workforce management & attendance interface crafted in Figma with crisp monochrome hierarchy, component properties, and mobile-first ergonomics.',
+      "Platform e-commerce sepatu sneakers dengan katalog produk, pemilihan ukuran EU, pemesanan langsung berbasis Laravel, dan panel admin Filament yang terstruktur.",
     deliverables: [
-      'Design tokens & reusable Figma component library',
-      'Mobile attendance & payroll user flows',
-      'High-contrast responsive UI prototypes',
+      "Katalog produk, halaman detail sepatu & pemilih ukuran EU",
+      "Alur checkout & pengecekan status pesanan pelanggan",
+      "Panel admin Filament untuk pengelolaan stok & transaksi",
     ],
-    stack: ['Figma', 'Design Systems', 'Tailwind CSS', 'React'],
+    stack: ["Laravel", "Filament", "Tailwind CSS", "MySQL", "Blade"],
   },
   {
-    id: 'qa-suite',
-    title: 'QA SUITE © TESTING',
-    category: 'QA, Application Testing',
-    filter: 'QA',
+    id: "koskosan",
+    title: "KOSKOSAN © NGEKOS",
+    category: "Full-Stack, Laravel · Filament · Property Booking",
+    filter: "Web",
     tallOnDesktop: true,
-    year: '2026',
+    year: "2026",
+    thumbnail: koskosanHeroLaptop,
+    thumbnailAlt:
+      "Tampilan halaman utama website pencarian kos-kosan Ngekos pada mockup laptop",
+    previewPath: "/projects/koskosan",
     summary:
-      'End-to-end functional validation and regression testing workflows ensuring rock-solid production releases across business-critical web features.',
+      "Platform pencarian dan pemesanan kamar kos-kosan (Ngekos) dengan filter berdasarkan kota serta kategori hunian, halaman detail kos lengkap dengan ulasan tamu, hingga formulir pemesanan dan perhitungan biaya sewa otomatis.",
     deliverables: [
-      'Structured test scenarios & edge-case checklists',
-      'Cross-browser & responsive viewport validation',
-      'Clear bug reproduction reports & release sign-off',
+      "Halaman beranda pencarian & jelajah kategori kos (Flats, Apartments, Villas, Studio)",
+      "Halaman detail kamar kos lengkap dengan galeri, fasilitas & rating tamu",
+      "Formulir pemesanan kamar dengan durasi sewa & tanggal masuk otomatis",
     ],
-    stack: ['Manual QA', 'E2E Testing', 'Bug Tracking', 'Git'],
+    stack: ["Laravel", "Filament", "Tailwind CSS", "MySQL", "Blade"],
   },
 ];
