@@ -145,10 +145,10 @@ export const TOOLS_LIST: ToolItem[] = [
     iconKey: "database",
   },
   {
-    id: "github-hosting-qa",
-    label: "GitHub, Hosting & QA",
-    subtitle: "Publikasi Website & Uji Coba Aplikasi",
-    tags: ["Repositori GitHub", "Deploy Hosting", "Referensi Dribbble", "Testing Forstaff"],
+    id: "github-hosting",
+    label: "GitHub & Hosting",
+    subtitle: "Publikasi Website & Portofolio",
+    tags: ["Repositori GitHub", "Deploy Hosting", "Referensi Dribbble"],
     iconKey: "deploy",
   },
 ];

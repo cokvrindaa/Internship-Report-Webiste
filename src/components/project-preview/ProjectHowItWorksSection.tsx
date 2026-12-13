@@ -4,11 +4,10 @@
  * Menampilkan track geser horizontal 2 kartu per tampilan dengan drag mouse + tombol panah,
  * serta popup modal detail apabila salah satu kartu diklik.
  */
-import { Fragment, useEffect, useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import iconArrowRight from '../../assets/icon-arrow-right.svg';
 import type { MvcStepItem } from '../../data/projectPreview';
 import { FadeContent } from '../reactbits/FadeContent';
 import { SplitText } from '../reactbits/SplitText';
@@ -93,7 +92,7 @@ export function ProjectHowItWorksSection({
     if (!track) return;
     const isDesktopTwoUp = window.innerWidth >= 768;
     const targetLeft =
-      page === 0 ? 0 : isDesktopTwoUp ? track.clientWidth + 44 : track.scrollWidth / 2;
+      page === 0 ? 0 : isDesktopTwoUp ? track.clientWidth + 24 : track.scrollWidth / 2;
     track.scrollTo({ left: targetLeft, behavior: 'smooth' });
     setActivePage(page);
   };
@@ -321,25 +320,25 @@ export function ProjectHowItWorksSection({
             onPointerUp={stopDragging}
             onPointerLeave={stopDragging}
             onPointerCancel={stopDragging}
-            className="flex w-full cursor-grab snap-x snap-mandatory items-stretch overflow-x-auto scroll-smooth select-none [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
+            className="flex w-full cursor-grab snap-x snap-mandatory items-stretch gap-4 overflow-x-auto scroll-smooth select-none [scrollbar-width:none] active:cursor-grabbing md:gap-[24px] [&::-webkit-scrollbar]:hidden"
           >
             {steps.map((step, index) => {
               const snapClass =
                 index === 0 || index === 2 ? 'snap-start' : 'snap-start md:snap-none';
 
               return (
-                <Fragment key={step.stepNumber}>
-                  <motion.div
-                    initial={{ opacity: 0, y: 30, scale: 0.97 }}
-                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                    viewport={{ once: false, amount: 'some' }}
-                    transition={{
-                      duration: 0.6,
-                      delay: Math.min(index, 2) * 0.09,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className={`w-[86%] shrink-0 md:w-[calc((100%-44px)/2)] ${snapClass}`}
-                  >
+                <motion.div
+                  key={step.stepNumber}
+                  initial={{ opacity: 0, y: 30, scale: 0.97 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: false, amount: 'some' }}
+                  transition={{
+                    duration: 0.6,
+                    delay: Math.min(index, 2) * 0.09,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className={`w-[86%] shrink-0 md:w-[calc((100%-24px)/2)] ${snapClass}`}
+                >
                     <button
                       type="button"
                       onClick={() => {
@@ -393,26 +392,6 @@ export function ProjectHowItWorksSection({
                       </SpotlightCard>
                     </button>
                   </motion.div>
-
-                  {/* Konektor Panah Melingkar Antar Langkah MVC */}
-                  {index < steps.length - 1 ? (
-                    <div
-                      aria-hidden="true"
-                      className="flex w-[32px] shrink-0 items-center justify-center md:w-[44px]"
-                    >
-                      <div className="flex size-[30px] items-center justify-center rounded-full border border-white/16 bg-[#1a1a1a] md:size-[34px]">
-                        <img
-                          src={iconArrowRight}
-                          alt=""
-                          aria-hidden="true"
-                          width={14}
-                          height={14}
-                          className="size-[14px] shrink-0"
-                        />
-                      </div>
-                    </div>
-                  ) : null}
-                </Fragment>
               );
             })}
           </div>
