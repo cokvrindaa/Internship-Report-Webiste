@@ -38,7 +38,7 @@ export function QuoteFooterSection() {
               className="max-w-[1120px] text-[21px] leading-[1.45] font-medium tracking-[-0.015em] text-white sm:text-[28px] sm:leading-[1.4] lg:text-[34px] lg:leading-[48px]"
             >
               <BlurText
-                text="Great software isn’t just about writing code that works—it’s about crafting thoughtful digital experiences, staying curious through every challenge, and turning real problems into simple, lasting solutions."
+                text="Jatuh adalah pelajaran, melangkah adalah keberanian, bangkit adalah pilihan, dan maju adalah tujuan."
                 stagger={0.03}
                 duration={0.5}
               />
