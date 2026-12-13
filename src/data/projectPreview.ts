@@ -1,11 +1,20 @@
 /**
  * Data konten halaman Project Preview untuk setiap proyek studi kasus (Lummora Villa, Sepatu Store, & Koskosan Ngekos).
  * Menyimpan aset gambar mockup hero, pernyataan pengantar, URL live opsional,
- * diagram alur arsitektur MVC opsional, galeri preview, serta registry routing berbasis path.
+ * bab penjelasan teknis opsional (Integrasi Front-End, Back-End, Integrasi Filament),
+ * galeri preview, serta registry routing berbasis path.
  */
 import koskosanHeroLaptop from '../assets/koskosan-hero-laptop.jpg';
 import koskosanHeroMobile from '../assets/koskosan-hero-mobile.jpg';
 import koskosanHeroTablet from '../assets/koskosan-hero-tablet.jpg';
+import lummoraBeMigration from '../assets/lummora-be-migration.png';
+import lummoraFeCss from '../assets/lummora-fe-css.png';
+import lummoraFeJs from '../assets/lummora-fe-js.png';
+import lummoraFeStructure from '../assets/lummora-fe-structure.png';
+import lummoraFilamentInstall from '../assets/lummora-filament-install.png';
+import lummoraFilamentResource from '../assets/lummora-filament-resource.png';
+import lummoraFilamentTable from '../assets/lummora-filament-table.png';
+import lummoraFilamentUser from '../assets/lummora-filament-user.png';
 import lummoraHeroDashboard from '../assets/lummora-hero-dashboard.png';
 import lummoraHeroLanding from '../assets/lummora-hero-landing.png';
 import lummoraHeroMobile from '../assets/lummora-hero-mobile.png';
@@ -26,7 +35,7 @@ import sepatuHeroLaptop from '../assets/sepatu-hero-laptop.jpg';
 import sepatuHeroMobile from '../assets/sepatu-hero-mobile.jpg';
 import sepatuHeroTablet from '../assets/sepatu-hero-tablet.jpg';
 
-// Struktur data satu langkah pada diagram How It Works (pola arsitektur MVC)
+// Struktur data satu langkah pada bab penjelasan teknis (Front-End, Back-End, Filament)
 export interface MvcStepItem {
   stepNumber: string;
   roleLabel: string;
@@ -34,6 +43,14 @@ export interface MvcStepItem {
   description: string;
   image?: string;
   imageAlt?: string;
+}
+
+// Struktur satu bab penjelasan teknis pada halaman Project Preview (mis. Integrasi Front-End, Back-End, Integrasi Filament)
+export interface ProjectProcessSection {
+  id: string;
+  heading: string;
+  subtitle: string;
+  steps: MvcStepItem[];
 }
 
 // Struktur satu item foto/screenshot di section ProjectGallerySection
@@ -68,11 +85,8 @@ export interface ProjectPreviewData {
   };
   introStatement: string;
   liveUrl?: string;
-  mvcBadge?: string;
-  mvcHeading?: string;
-  mvcSubtitle?: string;
-  mvcPatternLabel?: string;
-  mvcSteps?: MvcStepItem[];
+  // Daftar bab penjelasan teknis opsional yang ditampilkan berurutan sebelum galeri preview
+  processSections?: ProjectProcessSection[];
   galleryRow1: ProjectGalleryItem[];
   galleryRow2: ProjectGalleryItem[];
 }
@@ -106,47 +120,138 @@ export const LUMMORA_PREVIEW_DATA: ProjectPreviewData = {
   introStatement:
     '[Website landing page yang menampilkan informasi vila seperti layanan, fasilitas, kelebihan, kamar yang tersedia, hingga sejarah dengan desain minimalis serta integrasi teknologi Laravel 13 dan Filament 5]',
   liveUrl: 'https://lummora.sgp.dom.my.id/',
-  mvcBadge: 'MVC ARCHITECTURE',
-  mvcHeading: 'How It Works.',
-  mvcSubtitle:
-    'Pada proyek ini, arsitektur MVC (Model–View–Controller) diterapkan untuk memisahkan pengolahan data (Model), penghubung data dengan antarmuka serta logika (Controller), dan tampilan antarmuka (View) agar kode lebih terstruktur serta mudah dikembangkan.',
-  mvcPatternLabel: 'Laravel · MVC Pattern',
-  mvcSteps: [
+  processSections: [
     {
-      stepNumber: '01',
-      roleLabel: 'ROUTE',
-      title: 'Route & Permintaan Pengguna',
-      description:
-        'Ketika pengguna mengakses alamat URL melalui route, permintaan diteruskan ke controller untuk mengambil data dari database melalui model menggunakan Eloquent ORM, kemudian data tersebut dikirimkan ke tampilan front-end (Blade).',
-      image: lummoraMvcRoute,
-      imageAlt: 'Gambar 3.25 Contoh kode Route pada proyek Lummora Villa',
+      id: 'integrasi-frontend',
+      heading: 'Integrasi Front-End.',
+      subtitle:
+        'File Blade, CSS, dan JavaScript dipisah per section lalu dirangkai di index.blade.php agar tampilan rapi, responsif, dan siap terhubung dengan data database.',
+      steps: [
+        {
+          stepNumber: '01',
+          roleLabel: 'STRUKTUR FILE',
+          title: 'Struktur File Front-End',
+          description:
+            'File Blade, CSS, dan JavaScript dipisah per section lalu dirangkai berurutan di index.blade.php agar perbaikan satu bagian tidak mengganggu bagian lainnya.',
+          image: lummoraFeStructure,
+          imageAlt: 'Gambar 3.11 Struktur File front-end pada proyek Lummora Villa',
+        },
+        {
+          stepNumber: '02',
+          roleLabel: 'BLADE',
+          title: 'Template Section Blade',
+          description:
+            'Setiap section dibangun ke template Blade sesuai referensi agar daftar kamar, fasilitas, harga, dan info vila tersusun rapi serta siap menerima data dinamis.',
+          image: lummoraMvcBlade,
+          imageAlt: 'Gambar 3.13 Contoh kode Blade pada proyek Lummora Villa',
+        },
+        {
+          stepNumber: '03',
+          roleLabel: 'CSS',
+          title: 'Styling & Tata Letak CSS',
+          description:
+            'Tampilan website dirancang dengan CSS untuk mengatur warna, tata letak estetis, responsivitas di komputer maupun ponsel, serta animasi dan transisi halus.',
+          image: lummoraFeCss,
+          imageAlt: 'Gambar 3.14 Contoh kode CSS pada proyek Lummora Villa',
+        },
+        {
+          stepNumber: '04',
+          roleLabel: 'JAVASCRIPT',
+          title: 'Interaktivitas JavaScript',
+          description:
+            'JavaScript menambah interaktivitas website, seperti slider Swiper untuk menggeser konten, buka-tutup menu dan FAQ, animasi angka, serta hamburger menu.',
+          image: lummoraFeJs,
+          imageAlt: 'Gambar 3.15 Contoh kode JavaScript pada proyek Lummora Villa',
+        },
+      ],
     },
     {
-      stepNumber: '02',
-      roleLabel: 'CONTROLLER',
-      title: 'Controller (LandingController)',
-      description:
-        'Data yang sudah disimpan dalam database akan ditampilkan ke front-end melalui perantara yang disebut controller.',
-      image: lummoraMvcController,
-      imageAlt: 'Gambar 3.24 Contoh kode Controller pada proyek Lummora Villa',
+      id: 'back-end',
+      heading: 'Back-End.',
+      subtitle:
+        'Arsitektur MVC (Model–View–Controller) memisahkan pengolahan data (Model), logika penghubung (Controller), dan tampilan (View) agar kode terstruktur dan mudah dikembangkan.',
+      steps: [
+        {
+          stepNumber: '01',
+          roleLabel: 'MIGRATION',
+          title: 'Migrasi Database',
+          description:
+            'Fitur migration digunakan untuk membuat struktur tabel database secara langsung melalui baris kode agar skema data konsisten.',
+          image: lummoraBeMigration,
+          imageAlt: 'Gambar 3.17 Kode migrasi tabel kamar pada proyek Lummora Villa',
+        },
+        {
+          stepNumber: '02',
+          roleLabel: 'MODEL',
+          title: 'Model (Eloquent ORM)',
+          description:
+            'Model berperan menghubungkan tabel database dengan logika program untuk pengolahan data menggunakan Eloquent ORM.',
+          image: lummoraMvcModel,
+          imageAlt: 'Gambar 3.18 Kode model Kamar pada proyek Lummora Villa',
+        },
+        {
+          stepNumber: '03',
+          roleLabel: 'CONTROLLER',
+          title: 'Controller (LandingController)',
+          description:
+            'Controller menjadi perantara untuk mengambil data yang tersimpan di database melalui model lalu meneruskannya ke tampilan front-end.',
+          image: lummoraMvcController,
+          imageAlt: 'Gambar 3.24 Contoh kode Controller pada proyek Lummora Villa',
+        },
+        {
+          stepNumber: '04',
+          roleLabel: 'ROUTE',
+          title: 'Route & Pengiriman Data',
+          description:
+            'Saat URL diakses melalui route, permintaan diteruskan ke controller untuk mengambil data lewat model lalu mengirimkannya ke tampilan Blade.',
+          image: lummoraMvcRoute,
+          imageAlt: 'Gambar 3.25 Contoh kode Route pada proyek Lummora Villa',
+        },
+      ],
     },
     {
-      stepNumber: '03',
-      roleLabel: 'MODEL',
-      title: 'Model & Migrasi Database',
-      description:
-        'Pada tahap pengembangan back-end, fitur migration digunakan untuk membuat struktur tabel database langsung melalui baris kode, sedangkan model berperan menghubungkan tabel tersebut dengan logika program.',
-      image: lummoraMvcModel,
-      imageAlt: 'Gambar 3.18 Kode model Kamar pada proyek Lummora Villa',
-    },
-    {
-      stepNumber: '04',
-      roleLabel: 'VIEW',
-      title: 'Tampilan Front-End (Blade)',
-      description:
-        'Struktur tampilan setiap section diimplementasikan berdasarkan referensi tampilan yang telah dikumpulkan ke dalam template Blade agar komponen halaman seperti daftar kamar, fasilitas, harga, dan informasi vila tersusun rapi serta siap dihubungkan dengan data dinamis dari database pada tahap back-end.',
-      image: lummoraMvcBlade,
-      imageAlt: 'Gambar 3.13 Contoh kode Blade pada proyek Lummora Villa',
+      id: 'integrasi-filament',
+      heading: 'Integrasi Filament.',
+      subtitle:
+        'Filament 5 diintegrasikan agar admin vila dapat mengelola dan mengedit konten website dengan mudah tanpa harus mengubah database secara manual.',
+      steps: [
+        {
+          stepNumber: '01',
+          roleLabel: 'INSTALASI',
+          title: 'Instalasi Filament 5',
+          description:
+            'Perintah Composer dan Artisan dijalankan untuk menginstal seluruh dependensi Filament 5 beserta panel admin secara otomatis.',
+          image: lummoraFilamentInstall,
+          imageAlt: 'Gambar 3.19 Instalasi Filament 5 pada proyek Lummora Villa',
+        },
+        {
+          stepNumber: '02',
+          roleLabel: 'ADMIN USER',
+          title: 'Pembuatan Akun Admin',
+          description:
+            'Setelah instalasi selesai, pengembang membuat akun email dan password melalui Artisan untuk login ke panel admin Filament.',
+          image: lummoraFilamentUser,
+          imageAlt: 'Gambar 3.20 Membuat akun user admin Filament pada proyek Lummora Villa',
+        },
+        {
+          stepNumber: '03',
+          roleLabel: 'CRUD RESOURCE',
+          title: 'Pembuatan CRUD Resource',
+          description:
+            'Resource CRUD dibuat otomatis lewat perintah Artisan untuk mengelola data dengan antarmuka admin yang rapi.',
+          image: lummoraFilamentResource,
+          imageAlt: 'Gambar 3.21 Membuat CRUD Resource Kamar di Filament',
+        },
+        {
+          stepNumber: '04',
+          roleLabel: 'TABEL ADMIN',
+          title: 'Konfigurasi Tabel Resource',
+          description:
+            'Kode CRUD Resource mengatur tabel data kamar di panel admin lengkap dengan pemilihan kolom, pencarian, pengurutan, serta tombol edit dan hapus.',
+          image: lummoraFilamentTable,
+          imageAlt: 'Gambar 3.22 Contoh kode CRUD Resource tabel kamar di Filament',
+        },
+      ],
     },
   ],
   galleryRow1: [

@@ -1,6 +1,6 @@
 /**
- * Section "How It Works." pada halaman Project Preview yang menjelaskan konsep arsitektur MVC
- * (Model–View–Controller) secara bertahap dari langkah 01 hingga 04.
+ * Section penjelasan teknis yang dapat digunakan ulang pada halaman Project Preview
+ * (Integrasi Front-End, Back-End MVC, dan Integrasi Filament) secara bertahap dari langkah 01 hingga 04.
  * Menampilkan track geser horizontal 2 kartu per tampilan dengan drag mouse + tombol panah,
  * serta popup modal detail apabila salah satu kartu diklik.
  */
@@ -15,16 +15,23 @@ import { SplitText } from '../reactbits/SplitText';
 import { SpotlightCard } from '../reactbits/SpotlightCard';
 
 interface ProjectHowItWorksSectionProps {
+  // ID unik section untuk landmark DOM serta atribut aria-labelledby popup modal
+  sectionId?: string;
   heading: string;
   subtitle: string;
   steps: MvcStepItem[];
+  // Aktifkan penyesuaian tinggi & bayangan tepi ketika section menjadi bagian dari tumpukan kartu (stacking cards)
+  isStacked?: boolean;
 }
 
 export function ProjectHowItWorksSection({
+  sectionId = 'process-section',
   heading,
   subtitle,
   steps,
+  isStacked = false,
 }: ProjectHowItWorksSectionProps) {
+  const modalTitleId = `${sectionId}-modal-title`;
   // Indeks langkah yang sedang dibuka di popup modal (null jika tertutup) & halaman track aktif (0 atau 1)
   const [activeStepIndex, setActiveStepIndex] = useState<number | null>(null);
   const [activePage, setActivePage] = useState<0 | 1>(0);
@@ -130,14 +137,14 @@ export function ProjectHowItWorksSection({
     }
   };
 
-  // Konten popup modal pratinjau langkah MVC (dirender ke document.body via React Portal)
+  // Konten popup modal pratinjau langkah teknis (dirender ke document.body via React Portal)
   const modalContent = (
     <AnimatePresence>
       {activeStep ? (
         <motion.div
           role="dialog"
           aria-modal="true"
-          aria-labelledby="mvc-step-modal-title"
+          aria-labelledby={modalTitleId}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -190,7 +197,7 @@ export function ProjectHowItWorksSection({
             {/* Judul & Penjelasan Detail Langkah */}
             <div className="mt-6 flex flex-col gap-2">
               <h3
-                id="mvc-step-modal-title"
+                id={modalTitleId}
                 className="text-[22px] leading-[1.25] font-semibold tracking-[-0.015em] text-white sm:text-[26px]"
               >
                 {activeStep.title}
@@ -231,7 +238,7 @@ export function ProjectHowItWorksSection({
                       prev === null ? 0 : (prev - 1 + steps.length) % steps.length,
                     )
                   }
-                  aria-label="Previous MVC step"
+                  aria-label="Previous step"
                   className="inline-flex size-9 items-center justify-center rounded-full border border-white/16 text-[#e8e8e8] transition-colors hover:bg-white hover:text-[#0f0f0f]"
                 >
                   <ChevronLeft className="size-4" />
@@ -243,7 +250,7 @@ export function ProjectHowItWorksSection({
                       prev === null ? 0 : (prev + 1) % steps.length,
                     )
                   }
-                  aria-label="Next MVC step"
+                  aria-label="Next step"
                   className="inline-flex size-9 items-center justify-center rounded-full border border-white/16 text-[#e8e8e8] transition-colors hover:bg-white hover:text-[#0f0f0f]"
                 >
                   <ChevronRight className="size-4" />
@@ -258,8 +265,13 @@ export function ProjectHowItWorksSection({
 
   return (
     <section
-      aria-label="How It Works MVC Architecture"
-      className="w-full overflow-hidden rounded-[20px] bg-[#0f0f0f] px-4 py-11 text-white sm:rounded-[24px] sm:px-10 sm:py-20 lg:flex lg:min-h-[calc(100svh-44px)] lg:flex-col lg:justify-center lg:px-[80px] lg:py-[88px]"
+      id={sectionId}
+      aria-label={heading}
+      className={`w-full overflow-hidden rounded-[20px] bg-[#0f0f0f] px-4 py-11 text-white sm:rounded-[24px] sm:px-10 sm:py-20 lg:flex lg:flex-col lg:justify-center lg:px-[80px] ${
+        isStacked
+          ? 'border border-white/14 lg:min-h-[calc(100svh-112px)] lg:py-[64px]'
+          : 'lg:min-h-[calc(100svh-44px)] lg:py-[88px]'
+      }`}
     >
       <div className="mx-auto flex w-full max-w-[1346px] flex-col gap-6 sm:gap-9 lg:gap-[44px]">
         {/* Header Section + Tombol Panah Geser Kiri/Kanan */}

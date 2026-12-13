@@ -1,15 +1,15 @@
 /**
  * Komponen halaman detail proyek yang dapat digunakan ulang (Lummora Villa, Sepatu Store, & Koskosan Ngekos).
- * Merangkai bagian Hero mockup, Intro sticky scroll reveal, diagram alur arsitektur MVC
- * (How It Works, opsional), galeri 2 baris PREVIEW, tautan situs live (opsional), serta footer penutup.
+ * Merangkai bagian Hero mockup, Intro sticky scroll reveal, tumpukan kartu penjelasan teknis opsional
+ * (Integrasi Front-End, Back-End, Integrasi Filament), galeri 2 baris PREVIEW, tautan situs live (opsional), serta footer penutup.
  */
 import type { ProjectPreviewData } from '../data/projectPreview';
 import { ProjectFooterSection } from '../components/project-preview/ProjectFooterSection';
 import { ProjectGallerySection } from '../components/project-preview/ProjectGallerySection';
 import { ProjectHeroSection } from '../components/project-preview/ProjectHeroSection';
-import { ProjectHowItWorksSection } from '../components/project-preview/ProjectHowItWorksSection';
 import { ProjectIntroSection } from '../components/project-preview/ProjectIntroSection';
 import { ProjectLiveLinkSection } from '../components/project-preview/ProjectLiveLinkSection';
+import { ProjectProcessStack } from '../components/project-preview/ProjectProcessStack';
 
 // Properti data proyek aktif dan callback untuk kembali ke beranda atau section tertentu
 interface ProjectPreviewPageProps {
@@ -19,19 +19,14 @@ interface ProjectPreviewPageProps {
 
 export function ProjectPreviewPage({ project, onNavigateHome }: ProjectPreviewPageProps) {
   const hasLiveLink = Boolean(project.liveUrl);
-  // Section How It Works hanya ditampilkan jika proyek mendefinisikan heading dan langkah MVC
-  const hasHowItWorks = Boolean(project.mvcHeading && project.mvcSteps && project.mvcSteps.length > 0);
 
   return (
     <main className="flex w-full flex-col gap-4 p-3 sm:gap-[22px] sm:p-[22px]">
       <ProjectHeroSection project={project} />
       <ProjectIntroSection introStatement={project.introStatement} />
-      {hasHowItWorks ? (
-        <ProjectHowItWorksSection
-          heading={project.mvcHeading!}
-          subtitle={project.mvcSubtitle ?? ''}
-          steps={project.mvcSteps!}
-        />
+      {/* Render tumpukan kartu penjelasan teknis dengan efek sticky stacking saat di-scroll */}
+      {project.processSections && project.processSections.length > 0 ? (
+        <ProjectProcessStack sections={project.processSections} />
       ) : null}
       <ProjectGallerySection
         row1={project.galleryRow1}

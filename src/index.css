@@ -129,6 +129,17 @@
   }
 }
 
+/* Offset sticky bertingkat untuk efek kartu menumpuk (stacking cards) saat di-scroll */
+.process-stack-card {
+  top: calc(12px + var(--stack-index, 0) * 14px);
+}
+
+@media (min-width: 640px) {
+  .process-stack-card {
+    top: calc(22px + var(--stack-index, 0) * 20px);
+  }
+}
+
 /* Desain scrollbar monokrom minimalis */
 ::-webkit-scrollbar {
   width: 8px;

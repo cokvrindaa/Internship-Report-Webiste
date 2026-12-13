@@ -3,13 +3,11 @@
  * Berisi daftar menu navigasi, produk dan layanan Red System (Bab 2.5 laporan PKL),
  * daftar keahlian (skills), tools yang digunakan, serta daftar proyek pilihan.
  */
-import koskosanHeroLaptop from "../assets/koskosan-hero-laptop.jpg";
 import lummoraHeroMobile from "../assets/lummora-hero-mobile.png";
 import redsystemAkunta from "../assets/redsystem-akunta.png";
 import redsystemForstaff from "../assets/redsystem-forstaff.png";
 import redsystemGtpos from "../assets/redsystem-gtpos.jpg";
 import redsystemWebPortfolio from "../assets/redsystem-web-portfolio.png";
-import sepatuHeroLaptop from "../assets/sepatu-hero-laptop.jpg";
 
 // Struktur satu item tautan navigasi pada drawer menu
 export interface NavLinkItem {
@@ -178,7 +176,7 @@ export interface ProjectItem {
 // Opsi tab filter yang tampil di pojok kanan atas section Projects
 export const PROJECT_FILTERS: ProjectFilter[] = ["All", "Web", "UI", "QA"];
 
-// Daftar proyek PKL dan studi kasus terpilih
+// Daftar proyek PKL terpilih yang ditampilkan di section Projects
 export const PROJECTS_LIST: ProjectItem[] = [
   {
     id: "lummora-villa",
@@ -192,51 +190,12 @@ export const PROJECTS_LIST: ProjectItem[] = [
     thumbnail: lummoraHeroMobile,
     thumbnailAlt: "Lummora Villa mobile booking interface preview",
     summary:
-      "Minimalist luxury villa landing page and admin dashboard built with Laravel 13 and Filament 5, presenting services, facilities, room availability, and booking flows.",
+      "Website landing page minimalis dan panel admin terintegrasi untuk Lummora Private Villa & Resort yang dibangun menggunakan Laravel 13 dan Filament 5 — menampilkan layanan, fasilitas, keunggulan, katalog kamar yang tersedia, hingga sejarah villa.",
     deliverables: [
-      "Public luxury villa showcase & responsive mobile catalog",
-      "Filament 5 admin dashboard for rooms, bookings & analytics",
-      "Clean Laravel 13 MVC architecture & Eloquent ORM models",
+      "Tampilan landing page publik yang responsif di desktop maupun perangkat mobile",
+      "Dashboard admin Filament 5 untuk manajemen data kamar, layanan, fasilitas, & testimoni",
+      "Penerapan arsitektur MVC Laravel 13 dan migrasi basis data Eloquent ORM",
     ],
     stack: ["Laravel 13", "Filament 5", "PHP 8", "MySQL", "Tailwind CSS"],
-  },
-  {
-    id: "sepatu-store",
-    title: "SEPATU © STORE",
-    category: "Full-Stack, Laravel · Filament · E-Commerce",
-    filter: "Web",
-    tallOnDesktop: false,
-    year: "2026",
-    thumbnail: sepatuHeroLaptop,
-    thumbnailAlt: "Tampilan halaman utama Sepatu Store pada mockup laptop MacBook Pro",
-    previewPath: "/projects/sepatu-store",
-    summary:
-      "Platform e-commerce sepatu sneakers dengan katalog produk, pemilihan ukuran EU, pemesanan langsung berbasis Laravel, dan panel admin Filament yang terstruktur.",
-    deliverables: [
-      "Katalog produk, halaman detail sepatu & pemilih ukuran EU",
-      "Alur checkout & pengecekan status pesanan pelanggan",
-      "Panel admin Filament untuk pengelolaan stok & transaksi",
-    ],
-    stack: ["Laravel", "Filament", "Tailwind CSS", "MySQL", "Blade"],
-  },
-  {
-    id: "koskosan",
-    title: "KOSKOSAN © NGEKOS",
-    category: "Full-Stack, Laravel · Filament · Property Booking",
-    filter: "Web",
-    tallOnDesktop: true,
-    year: "2026",
-    thumbnail: koskosanHeroLaptop,
-    thumbnailAlt:
-      "Tampilan halaman utama website pencarian kos-kosan Ngekos pada mockup laptop",
-    previewPath: "/projects/koskosan",
-    summary:
-      "Platform pencarian dan pemesanan kamar kos-kosan (Ngekos) dengan filter berdasarkan kota serta kategori hunian, halaman detail kos lengkap dengan ulasan tamu, hingga formulir pemesanan dan perhitungan biaya sewa otomatis.",
-    deliverables: [
-      "Halaman beranda pencarian & jelajah kategori kos (Flats, Apartments, Villas, Studio)",
-      "Halaman detail kamar kos lengkap dengan galeri, fasilitas & rating tamu",
-      "Formulir pemesanan kamar dengan durasi sewa & tanggal masuk otomatis",
-    ],
-    stack: ["Laravel", "Filament", "Tailwind CSS", "MySQL", "Blade"],
   },
 ];
